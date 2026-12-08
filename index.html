@@ -625,7 +625,7 @@
             </div>
             <div>
               <div class="font-display font-extrabold text-sm sm:text-base text-white">
-                🖥️ iMac Studio Lab • VLU Render Engine v2026
+                🖥️ Studio VLU • Thử thách sản xuất
               </div>
               <div class="text-xs text-slate-300">
                 Chọn một hướng, rồi xếp <strong>4 bước sản xuất</strong> theo đúng thứ tự.
@@ -651,6 +651,20 @@
             </button>
           </div>
         </div>
+
+        <section id="gameStudioTabs" class="rounded-2xl border border-white/20 bg-slate-900/60 p-3 sm:p-4">
+          <p class="text-xs font-bold text-sky-300 mb-2">Khám phá Hoạt hình – Game</p>
+          <div role="tablist" aria-label="Nội dung Hoạt hình – Game" class="grid grid-cols-2 gap-2">
+            <button type="button" role="tab" id="topic-character" aria-controls="panel-character" aria-selected="true" onclick="selectStudioTopic('character')" onkeydown="switchStudioTab(event)" class="rounded-xl px-3 py-2.5 text-left text-sm font-bold bg-sky-800 text-white">TK Nhân vật 2D</button>
+            <button type="button" role="tab" id="topic-animation" aria-controls="panel-animation" aria-selected="false" tabindex="-1" onclick="selectStudioTopic('animation')" onkeydown="switchStudioTab(event)" class="rounded-xl px-3 py-2.5 text-left text-sm font-bold bg-white/10 text-slate-200">Diễn hoạt 2D</button>
+          </div>
+          <div role="tabpanel" tabindex="0" id="panel-character" aria-labelledby="topic-character" class="pt-3 text-sm text-slate-200">
+            <p><strong>Thiết kế Nhân vật 2D:</strong> Phác dáng, chọn màu và vẽ các góc nhìn, biểu cảm để nhân vật dễ nhận ra. Ví dụ: thử hai dáng khác nhau cho Đại sứ VLU, rồi chọn dáng thể hiện rõ tính cách hơn.</p>
+          </div>
+          <div role="tabpanel" tabindex="0" id="panel-animation" aria-labelledby="topic-animation" class="hidden pt-3 text-sm text-slate-200">
+            <p><strong>Diễn hoạt 2D:</strong> Vẽ các tư thế chính, điều chỉnh nhịp và thêm khung hình chuyển tiếp để nhân vật chuyển động. Ví dụ: diễn hoạt Đại sứ VLU vẫy tay bằng ba tư thế chính.</p>
+          </div>
+        </section>
 
         <!-- Render Progress Bar -->
         <div class="space-y-1.5">
@@ -1365,9 +1379,30 @@
     /* ==========================================================================
        7. STAGE 3 LOGIC: IMAC LAB PIPELINE CHALLENGE (30s TIMER)
        ========================================================================== */
+    function selectStudioTopic(topic, focus = false) {
+      for (const key of ['character', 'animation']) {
+        const active = topic === key;
+        const tab = document.getElementById('topic-' + key);
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+        tab.className = 'rounded-xl px-3 py-2.5 text-left text-sm font-bold ' + (active ? 'bg-sky-800 text-white' : 'bg-white/10 text-slate-200');
+        document.getElementById('panel-' + key).classList.toggle('hidden', !active);
+        if (active && focus) tab.focus();
+      }
+    }
+
+    function switchStudioTab(event) {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      const next = event.key === 'Home' ? 'character' : event.key === 'End' ? 'animation'
+        : event.currentTarget.id === 'topic-character' ? 'animation' : 'character';
+      selectStudioTopic(next, true);
+    }
+
     function loadStage3(route = null) {
       const round = ++gameState.stage3Round;
       gameState.stage3Route = route;
+      document.getElementById('gameStudioTabs').classList.toggle('hidden', route === 'film');
       gameState.currentStage = 3;
       gameState.stage3Step = 1;
       gameState.stage3Timer = 30;
