@@ -628,7 +628,7 @@
                 🖥️ iMac Studio Lab • VLU Render Engine v2026
               </div>
               <div class="text-xs text-slate-300">
-                Bấm chọn đúng thứ tự <strong>4 bước quy trình sản xuất số</strong> để cứu file đồ án!
+                Chọn một hướng, rồi xếp <strong>4 bước sản xuất</strong> theo đúng thứ tự.
               </div>
             </div>
           </div>
@@ -640,10 +640,22 @@
           </div>
         </div>
 
+        <div class="rounded-2xl bg-slate-900/70 border border-white/20 p-3 sm:p-4">
+          <p class="text-sm font-extrabold text-white mb-2">Chọn hướng thực hành</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button type="button" id="route-game" aria-pressed="false" onclick="loadStage3('game')" class="rounded-xl border border-white/20 bg-white/5 px-4 py-3 text-left text-sm text-white">
+              <strong>Hoạt hình – Game</strong><br><span class="text-xs text-slate-300">Nhân vật, bối cảnh, tương tác và diễn hoạt</span>
+            </button>
+            <button type="button" id="route-film" aria-pressed="false" onclick="loadStage3('film')" class="rounded-xl border border-white/20 bg-white/5 px-4 py-3 text-left text-sm text-white">
+              <strong>Phim Truyền thông</strong><br><span class="text-xs text-slate-300">Phim ngắn, phim quảng cáo (TVC), video viral</span>
+            </button>
+          </div>
+        </div>
+
         <!-- Render Progress Bar -->
         <div class="space-y-1.5">
           <div class="flex justify-between text-xs font-bold">
-            <span class="text-sky-300">Tiến độ Render Đồ Án Cuối Kỳ</span>
+            <span class="text-sky-300">Tiến độ hoàn thành đồ án</span>
             <span id="renderPercentText" class="text-white">0%</span>
           </div>
           <div class="w-full h-4 bg-slate-800 rounded-full overflow-hidden border border-white/20 p-0.5">
@@ -1076,7 +1088,9 @@
       // Stage 3
       stage3Step: 1, // 1..4
       stage3Timer: 30,
-      stage3Interval: null
+      stage3Interval: null,
+      stage3Route: null,
+      stage3Round: 0
     };
 
     const ART_CARDS_DATA = [
@@ -1128,12 +1142,22 @@
       }
     };
 
-    const STAGE3_PIPELINE = [
+    const STAGE3_GAME = [
       { step: 1, code: '01', title: 'Concept Art & Phác thảo', desc: 'Lên ý tưởng, Moodboard, phác thảo tạo hình nhân vật & bối cảnh.', icon: '✏️' },
       { step: 2, code: '02', title: 'Modeling 3D & Tạo hình', desc: 'Dựng khối 3D, điêu khắc chi tiết, gắn chất liệu Art Toy & ánh sáng.', icon: '🧊' },
       { step: 3, code: '03', title: 'UI/UX & Tương tác', desc: 'Thiết kế giao diện người dùng trực quan, trải nghiệm Gamification.', icon: '📱' },
       { step: 4, code: '04', title: 'Animation & Render hoàn chỉnh', desc: 'Diễn hoạt chuyển động sống động và xuất bản sản phẩm hoàn thiện.', icon: '🎬' }
     ];
+
+    const STAGE3_FILM = [
+      { step: 1, title: 'Ý tưởng & kịch bản', desc: 'Xác định câu chuyện, thông điệp và người xem.', icon: '✍️' },
+      { step: 2, title: 'Storyboard & chuẩn bị quay', desc: 'Phác khung hình, chọn bối cảnh và lập kế hoạch quay.', icon: '🗂️' },
+      { step: 3, title: 'Quay hình & thu âm', desc: 'Ghi hình và thu âm theo kế hoạch sản xuất.', icon: '🎥' },
+      { step: 4, title: 'Dựng phim & hậu kỳ', desc: 'Dựng cảnh, xử lý âm thanh, chỉnh màu và xuất bản.', icon: '🎬' }
+    ];
+    function getStage3Pipeline() {
+      return gameState.stage3Route === 'film' ? STAGE3_FILM : STAGE3_GAME;
+    }
 
     /* ==========================================================================
        4. INITIALIZATION & NAVIGATION
@@ -1341,7 +1365,9 @@
     /* ==========================================================================
        7. STAGE 3 LOGIC: IMAC LAB PIPELINE CHALLENGE (30s TIMER)
        ========================================================================== */
-    function loadStage3() {
+    function loadStage3(route = null) {
+      const round = ++gameState.stage3Round;
+      gameState.stage3Route = route;
       gameState.currentStage = 3;
       gameState.stage3Step = 1;
       gameState.stage3Timer = 30;
@@ -1355,12 +1381,12 @@
 
       document.getElementById('stagePillarTag').textContent = 'MÀN 3 • GIÁO DỤC & LỘ TRÌNH NGHỀ NGHIỆP';
       document.getElementById('stagePillarTag').className = 'px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-sky-600 text-white';
-      document.getElementById('stageTitle').textContent = 'Phòng Lab iMac & Xưởng 3D/VR – Cứu File Render!';
-      document.getElementById('stageObjectiveCounter').textContent = 'Quy trình: 0 / 4 bước';
+      document.getElementById('stageTitle').textContent = 'Thử tài sản xuất tại Studio VLU';
+      document.getElementById('stageObjectiveCounter').textContent = route ? 'Quy trình: 0 / 4 bước' : 'Chọn một trong hai hướng';
 
       document.getElementById('renderProgressBar').style.width = '0%';
       document.getElementById('renderPercentText').textContent = '0%';
-      document.getElementById('stage3TimerText').textContent = '30s';
+      document.getElementById('stage3TimerText').textContent = route ? '30s' : '—';
       document.getElementById('stage3TimerText').className = 'font-display font-black text-2xl text-amber-300 tabular-nums';
 
       // Reset 4 slots
@@ -1370,9 +1396,20 @@
         slot.innerHTML = `<span class="text-[11px] font-bold text-slate-400">BƯỚC ${i}</span><span class="text-xs text-slate-300 mt-0.5">Chờ chọn...</span>`;
       }
 
-      // Shuffle pipeline cards
-      const shuffled = [...STAGE3_PIPELINE].sort(() => Math.random() - 0.5);
+      for (const key of ['game', 'film']) {
+        const btn = document.getElementById('route-' + key);
+        btn.disabled = false;
+        btn.setAttribute('aria-pressed', String(key === route));
+        btn.classList.toggle('ring-2', key === route);
+        btn.classList.toggle('ring-sky-300', key === route);
+      }
       const container = document.getElementById('pipelineChoicesContainer');
+      if (!route) {
+        container.innerHTML = '';
+        updateHudMascot('excited', 'Chọn hướng em thích 🎬', 'Em muốn làm <strong>Hoạt hình – Game</strong> hay <strong>Phim Truyền thông</strong>? Đồng hồ chỉ bắt đầu sau khi em chọn.');
+        return;
+      }
+      const shuffled = [...getStage3Pipeline()].sort(() => Math.random() - 0.5);
       container.innerHTML = shuffled.map(item => `
         <button
           id="pipeBtn-${item.step}"
@@ -1392,7 +1429,7 @@
       updateHudMascot(
         'panic',
         'Chạy Deadline! 💦',
-        '"Á á! Đồng hồ chỉ còn <strong>30 giây</strong> trước khi máy xuất file! Hãy bấm chọn đúng thứ tự <strong>4 bước quy trình sản xuất chuẩn ngành TKMTS</strong> (từ phác thảo ý tưởng đến Render hoàn chỉnh)!"'
+        '"Á á! Đồng hồ chỉ còn <strong>30 giây</strong> trước khi máy xuất file! Hãy bấm chọn đúng thứ tự <strong>4 bước của hướng em vừa chọn</strong>!"'
       );
 
       // Start 30s countdown
@@ -1413,15 +1450,16 @@
             'Hết giờ rồi! ⏰',
             '"Hết 30 giây mất rồi! Đừng lo, trong Studio VLU luôn có cơ hội làm lại. Hệ thống vừa reset bộ đếm 30s, bấm nhanh tay nhé!"'
           );
-          setTimeout(() => loadStage3(), 1500);
+          setTimeout(() => { if (gameState.stage3Round === round && gameState.stage3Step <= 4) loadStage3(route); }, 1500);
         }
       }, 1000);
     }
 
     function selectPipelineStep(selectedStep) {
+      if (!gameState.stage3Route || gameState.stage3Step > 4 || gameState.stage3Timer <= 0) return;
       if (selectedStep === gameState.stage3Step) {
         sfxCollect();
-        const item = STAGE3_PIPELINE.find(p => p.step === selectedStep);
+        const item = getStage3Pipeline().find(p => p.step === selectedStep);
 
         // Disable button
         const btn = document.getElementById(`pipeBtn-${selectedStep}`);
@@ -1456,10 +1494,12 @@
 
         if (gameState.stage3Step > 4) {
           clearInterval(gameState.stage3Interval);
+          document.getElementById('route-game').disabled = true;
+          document.getElementById('route-film').disabled = true;
           updateHudMascot(
             'celebrate',
-            'Render 100% 🎉',
-            '"WOOHOO!! File đồ án đã Render thành công 100% ngay sát giờ G! Bạn đúng là một tài năng Thiết kế Mỹ thuật số thực thụ!"'
+            'Hoàn thành 100% 🎉',
+            'Em đã xếp đúng các bước và hoàn thành thử thách sản xuất!'
           );
           setTimeout(() => {
             unlockArtCard(3, () => showEndingScreen());
@@ -1472,11 +1512,11 @@
         void container.offsetWidth;
         container.classList.add('animate-shake');
 
-        const expectedItem = STAGE3_PIPELINE[gameState.stage3Step - 1];
+        const expectedItem = getStage3Pipeline()[gameState.stage3Step - 1];
         updateHudMascot(
           'panic',
           'Sai thứ tự rồi! 💦',
-          `"Khoan đã! Quy trình chuẩn phải đi từ <strong>Ý tưởng (Concept) → Dựng 3D → UI/UX → Animation & Render</strong>. Hãy chọn bước liên quan đến <em>${expectedItem.title.split('&')[0]}</em> trước nhé!"`
+          `"Khoan đã! Hãy chọn bước <em>${expectedItem.title.split('&')[0]}</em> trước nhé!"`
         );
       }
     }
