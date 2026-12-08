@@ -130,6 +130,33 @@
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); }
     ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 999px; }
+  
+    /* Phone layout: readable controls and reliable touch targets. */
+    .mobile-hit, #phoneTimer { display:none; }
+    button:focus-visible, .hidden-item-hotspot:focus-visible { outline:3px solid #38bdf8; outline-offset:3px; }
+    @media (max-width: 639px) {
+      .mobile-hit { display:block; pointer-events:all; }
+      html { scroll-padding-top:74px; }
+      header > div { gap:0.4rem !important; }
+      header > div > div:nth-child(2) { min-width:0; margin-inline:0.125rem; }
+      header [id^="stageLabel"] { font-size:0.625rem; white-space:nowrap; }
+      #btnViewCards, #btnSoundToggle { min-height:44px; min-width:44px; justify-content:center; padding-inline:0.45rem; }
+      #btnViewCards span:nth-child(2) { font-size:0; }
+      #btnViewCards strong { font-size:0.75rem; }
+      main { justify-content:flex-start !important; }
+      main button, #unlockModal button, #infoModal button { min-height:46px; touch-action:manipulation; }
+      #playerNameInput { font-size:16px; min-height:48px; }
+      #mascotDialogueText { font-size:0.9375rem; line-height:1.45; }
+      #stage1Content, #stage2Content, #stage3Content { padding:0.625rem; }
+      #gameStudioTabs [role="tab"], #gameStudioTabs [role="tabpanel"] { font-size:0.875rem; }
+      #pipelineChoicesContainer button { padding:0.65rem; }
+      #pipelineChoicesContainer button div.text-xs, #route-film span, #route-game span { font-size:0.875rem; line-height:1.4; }
+      #unlockModal > div, #infoModal > div { max-height:calc(100dvh - 2rem); overflow-y:auto; padding:1rem; }
+      #modalCardDesc, #infoModalBody { font-size:0.9375rem; }
+      #phoneTimer:not([hidden]) { display:inline-flex; align-items:center; color:#fde68a; font-size:0.875rem; font-weight:900; white-space:nowrap; }
+      #stage3Content [id^="slot-"] { min-height:52px; padding:0.45rem; }
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between bg-[radial-gradient(ellipse_at_top,_#1e293b_0%,_#0f111a_100%)] text-white">
@@ -176,12 +203,12 @@
       </div>
 
       <!-- Right Controls: Cards Counter + Sound Toggle -->
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="btnViewCards" onclick="openCardsModal()" class="glass-light hover:bg-white/20 px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer" title="Xem bộ sưu tập Thẻ Hologram">
+      <div class="flex items-center gap-2 shrink-0"><span id="phoneTimer" aria-hidden="true" hidden></span>
+        <button id="btnViewCards" aria-label="Thẻ Art Card" onclick="openCardsModal()" class="glass-light hover:bg-white/20 px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer" title="Xem bộ sưu tập Thẻ Hologram">
           <span class="text-amber-300">✦</span>
           <span>Art Cards: <strong id="cardCountBadge" class="text-white">0/3</strong></span>
         </button>
-        <button id="btnSoundToggle" onclick="toggleSound()" class="glass-light hover:bg-white/20 p-2 rounded-xl transition cursor-pointer" title="Bật / Tắt âm thanh">
+        <button id="btnSoundToggle" aria-label="Bật hoặc tắt âm thanh" onclick="toggleSound()" class="glass-light hover:bg-white/20 p-2 rounded-xl transition cursor-pointer" title="Bật / Tắt âm thanh">
           <svg id="iconSoundOn" class="w-4 h-4 text-sky-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
           </svg>
@@ -371,7 +398,7 @@
             <rect x="372" y="348" width="176" height="18" rx="3" fill="#475569"/>
 
             <!-- ========== HIDDEN ITEM 1: MILK TEA ========== -->
-            <g id="item-coffee" class="hidden-item-hotspot" onclick="collectItem('coffee')">
+            <g id="item-coffee" class="hidden-item-hotspot" role="button" tabindex="0" aria-label="Chà sữa" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();collectItem('coffee')}" onclick="collectItem('coffee')"><rect class="mobile-hit" x="182" y="232" width="132" height="140" fill="transparent"/>
               <!-- Subtle Halo Hint -->
               <circle cx="245" cy="312" r="46" fill="#fbbf24" opacity="0.12"/>
               <!-- Straw -->
@@ -389,7 +416,7 @@
             </g>
 
             <!-- ========== HIDDEN ITEM 2: VLU BACKPACK ========== -->
-            <g id="item-tote" class="hidden-item-hotspot" onclick="collectItem('tote')">
+            <g id="item-tote" class="hidden-item-hotspot" role="button" tabindex="0" aria-label="Balo VLU" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();collectItem('tote')}" onclick="collectItem('tote')"><rect class="mobile-hit" x="47" y="274" width="133" height="146" fill="transparent"/>
               <title>Balo VLU</title>
               <circle cx="115" cy="345" r="56" fill="#38bdf8" opacity="0.12"/>
               <rect x="57" y="278" width="121" height="140" fill="transparent"/>
@@ -414,7 +441,7 @@
             </g>
 
             <!-- ========== HIDDEN ITEM 3: WASHI TAPE & NEON STICKY NOTES ========== -->
-            <g id="item-washi" class="hidden-item-hotspot" onclick="collectItem('washi')">
+            <g id="item-washi" class="hidden-item-hotspot" role="button" tabindex="0" aria-label="Washi và giấy ghi chú" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();collectItem('washi')}" onclick="collectItem('washi')"><rect class="mobile-hit" x="503" y="155" width="147" height="135" fill="transparent"/>
               <circle cx="575" cy="215" r="44" fill="#facc15" opacity="0.14"/>
               <!-- Neon Sticky Notes -->
               <rect x="545" y="172" width="46" height="46" rx="4" fill="#fde047" transform="rotate(6 545 172)"/>
@@ -432,7 +459,7 @@
             </g>
 
             <!-- ========== HIDDEN ITEM 4: WACOM TABLET & STYLUS ========== -->
-            <g id="item-wacom" class="hidden-item-hotspot" onclick="collectItem('wacom')">
+            <g id="item-wacom" class="hidden-item-hotspot" role="button" tabindex="0" aria-label="Bảng vẽ Wacom" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();collectItem('wacom')}" onclick="collectItem('wacom')"><rect class="mobile-hit" x="643" y="279" width="185" height="142" fill="transparent"/>
               <circle cx="730" cy="355" r="65" fill="#38bdf8" opacity="0.12"/>
               <!-- Tablet Body -->
               <rect x="645" y="318" width="165" height="96" rx="10" fill="#2D2D2D" stroke="#94a3b8" stroke-width="2.5" transform="rotate(-6 645 318)"/>
@@ -1422,6 +1449,8 @@
       document.getElementById('renderProgressBar').style.width = '0%';
       document.getElementById('renderPercentText').textContent = '0%';
       document.getElementById('stage3TimerText').textContent = route ? '30s' : '—';
+      document.getElementById('phoneTimer').hidden = !route;
+      document.getElementById('phoneTimer').textContent = route ? '⏱ 30s' : '';
       document.getElementById('stage3TimerText').className = 'font-display font-black text-2xl text-amber-300 tabular-nums';
 
       // Reset 4 slots
@@ -1460,6 +1489,9 @@
           </div>
         </button>
       `).join('');
+      if (window.matchMedia?.('(max-width: 639px)').matches) {
+        container.scrollIntoView({block:'start'});
+      }
 
       updateHudMascot(
         'panic',
@@ -1472,6 +1504,7 @@
         gameState.stage3Timer--;
         const timerEl = document.getElementById('stage3TimerText');
         timerEl.textContent = `${gameState.stage3Timer}s`;
+        document.getElementById('phoneTimer').textContent = `⏱ ${gameState.stage3Timer}s`;
 
         if (gameState.stage3Timer <= 10) {
           timerEl.className = 'font-display font-black text-2xl text-[#ff4d5a] animate-pulse tabular-nums';
@@ -1528,6 +1561,7 @@
         gameState.stage3Step++;
 
         if (gameState.stage3Step > 4) {
+          document.getElementById('phoneTimer').hidden = true;
           clearInterval(gameState.stage3Interval);
           document.getElementById('route-game').disabled = true;
           document.getElementById('route-film').disabled = true;
@@ -1708,6 +1742,7 @@
     }
 
     function restartGame() {
+      document.getElementById('phoneTimer').hidden = true;
       sfxClick();
       clearInterval(gameState.stage3Interval);
       gameState.unlockedCards = [];

@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VLU Art-Quest: 2:00 AM at the Van Lang Studio | VLU Digital Art & Design</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Nunito & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --vlu-red: #E30613;
+      --vlu-blue: #005B9E;
+      --vlu-white: #FFFFFF;
+      --vlu-charcoal: #2D2D2D;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #161822;
+      color: #FFFFFF;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Nunito', sans-serif;
+    }
+
+    /* Glassmorphism & Hologram Styles */
+    .glass-panel {
+      background: rgba(30, 34, 50, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .glass-light {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .holo-border {
+      position: relative;
+      background: linear-gradient(135deg, rgba(227,6,19,0.22), rgba(0,91,158,0.28), rgba(56,189,248,0.22));
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 0 25px rgba(0, 91, 158, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.12);
+    }
+
+    .holo-shimmer {
+      background: linear-gradient(
+        115deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.25) 35%,
+        rgba(56, 189, 248, 0.3) 45%,
+        rgba(227, 6, 19, 0.25) 55%,
+        transparent 70%
+      );
+      background-size: 250% 250%;
+      animation: holoMove 4.5s ease-in-out infinite;
+    }
+
+    @keyframes holoMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .animate-float {
+      animation: floatSlow 3.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.65)); transform: scale(1); }
+      50% { filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.95)); transform: scale(1.04); }
+    }
+
+    .hidden-item-hotspot {
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease;
+    }
+    .hidden-item-hotspot:hover {
+      transform: scale(1.08);
+      filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.85));
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.42s ease-in-out;
+    }
+
+    /* Interactive Card Flip */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .card-inner {
+      transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .card-flipped {
+      transform: rotateY(180deg);
+    }
+    .card-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 999px; }
+  
+    /* Phone layout: readable controls and reliable touch targets. */
+    .mobile-hit, #phoneTimer { display:none; }
+    button:focus-visible, .hidden-item-hotspot:focus-visible { outline:3px solid #38bdf8; outline-offset:3px; }
+    @media (max-width: 639px) {
+      .mobile-hit { display:block; pointer-events:all; }
+      html { scroll-padding-top:74px; }
+      header > div { gap:0.4rem !important; }
+      header > div > div:nth-child(2) { min-width:0; margin-inline:0.125rem; }
+      header [id^="stageLabel"] { font-size:0.625rem; white-space:nowrap; }
+      #btnViewCards, #btnSoundToggle { min-height:44px; min-width:44px; justify-content:center; padding-inline:0.45rem; }
+      #btnViewCards span:nth-child(2) { font-size:0; }
+      #btnViewCards strong { font-size:0.75rem; }
+      main { justify-content:flex-start !important; }
+      main button, #unlockModal button, #infoModal button { min-height:46px; touch-action:manipulation; }
+      #playerNameInput { font-size:16px; min-height:48px; }
+      #mascotDialogueText { font-size:0.9375rem; line-height:1.45; }
+      #stage1Content, #stage2Content, #stage3Content { padding:0.625rem; }
+      #gameStudioTabs [role="tab"], #gameStudioTabs [role="tabpanel"] { font-size:0.875rem; }
+      #pipelineChoicesContainer button { padding:0.65rem; }
+      #pipelineChoicesContainer button div.text-xs, #route-film span, #route-game span { font-size:0.875rem; line-height:1.4; }
+      #unlockModal > div, #infoModal > div { max-height:calc(100dvh - 2rem); overflow-y:auto; padding:1rem; }
+      #modalCardDesc, #infoModalBody { font-size:0.9375rem; }
+      #phoneTimer:not([hidden]) { display:inline-flex; align-items:center; color:#fde68a; font-size:0.875rem; font-weight:900; white-space:nowrap; }
+      #stage3Content [id^="slot-"] { min-height:52px; padding:0.45rem; }
+    }
+
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between bg-[radial-gradient(ellipse_at_top,_#1e293b_0%,_#0f111a_100%)] text-white">
+
+  <!-- TOP HUD: STYLUS PROGRESS BAR & CONTROLS -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-white/15 px-3 sm:px-6 py-2.5">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+      <!-- Brand Badge -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-[#E30613] flex items-center justify-center shadow-lg shadow-[#E30613]/30 border border-white/25">
+          <!-- VLU Wing Shield Mini SVG -->
+          <svg viewBox="0 0 40 44" class="w-6 h-6">
+            <rect x="6" y="4" width="28" height="6" rx="1.5" fill="#FFFFFF"/>
+            <path d="M6 13 H34 V26 C34 35 20 41 20 41 C20 41 6 35 6 26 Z" fill="#FFFFFF"/>
+            <path d="M10 18 L20 34 L31 18 L23 21 L20 27 L16 20 Z" fill="#E30613"/>
+          </svg>
+        </div>
+        <div class="hidden sm:block">
+          <div class="font-display font-extrabold text-sm leading-tight tracking-wide text-white">VLU ART-QUEST</div>
+          <div class="text-[11px] text-sky-300 font-medium">Digital Art & Design • Main Campus</div>
+        </div>
+      </div>
+
+      <!-- Stylus Pen Progress Bar -->
+      <div class="flex-1 max-w-xl mx-2">
+        <div class="flex justify-between text-[11px] font-semibold text-slate-300 mb-1 px-1">
+          <span id="stageLabel1" class="text-amber-300">1. Culture</span>
+          <span id="stageLabel2" class="opacity-60">2. Identity</span>
+          <span id="stageLabel3" class="opacity-60">3. Studio</span>
+        </div>
+        <div class="relative h-5 flex items-center">
+          <!-- Stylus Body Track -->
+          <div class="w-full h-3 bg-[#2D2D2D] rounded-l-full rounded-r-sm border border-white/25 overflow-hidden relative shadow-inner">
+            <div id="stylusProgressFill" class="h-full bg-gradient-to-r from-[#E30613] via-[#ff4d5a] to-[#005B9E] transition-all duration-700 ease-out rounded-l-full" style="width: 8%;"></div>
+          </div>
+          <!-- Stylus Grip Ring -->
+          <div class="w-2.5 h-3.5 bg-slate-300 border-x border-slate-500 shrink-0"></div>
+          <!-- Stylus Nib (Tip) -->
+          <svg viewBox="0 0 24 16" class="w-5 h-4 -ml-0.5 shrink-0 drop-shadow">
+            <polygon points="0,2 16,6 16,10 0,14" fill="#475569"/>
+            <polygon points="16,6 24,8 16,10" fill="#38bdf8"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Right Controls: Cards Counter + Sound Toggle -->
+      <div class="flex items-center gap-2 shrink-0"><span id="phoneTimer" aria-hidden="true" hidden></span>
+        <button id="btnViewCards" aria-label="Art Cards" onclick="openCardsModal()" class="glass-light hover:bg-white/20 px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer" title="View hologram card collection">
+          <span class="text-amber-300">✦</span>
+          <span>Cards: <strong id="cardCountBadge" class="text-white">0/3</strong></span>
+        </button>
+        <button id="btnSoundToggle" aria-label="Toggle sound" onclick="toggleSound()" class="glass-light hover:bg-white/20 p-2 rounded-xl transition cursor-pointer" title="Toggle sound">
+          <svg id="iconSoundOn" class="w-4 h-4 text-sky-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+          </svg>
+          <svg id="iconSoundOff" class="w-4 h-4 text-rose-400 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN GAME CONTAINER -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col justify-center">
+
+    <!-- ==================== SCREEN 0: INTRO / START SCREEN ==================== -->
+    <section id="screenIntro" class="glass-panel rounded-3xl p-5 sm:p-8 lg:p-10 relative overflow-hidden">
+      <div class="absolute inset-0 holo-shimmer opacity-25 pointer-events-none"></div>
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+        <!-- Left: Mascot Showcase -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="relative w-56 sm:w-64 h-64 sm:h-72 flex items-center justify-center">
+            <div class="absolute inset-4 rounded-full bg-gradient-to-tr from-[#E30613]/30 via-[#005B9E]/30 to-sky-400/20 blur-2xl"></div>
+            <div id="introMascotContainer" class="w-full h-full animate-float"></div>
+          </div>
+          <div class="mt-2 px-4 py-1.5 rounded-full glass-light text-xs font-semibold text-sky-200 border border-sky-400/30">
+            Virtual Cultural Ambassador • VLU Digital Art & Design
+          </div>
+        </div>
+
+        <!-- Right: Story & Player Input -->
+        <div class="lg:col-span-7 space-y-4 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E30613]/25 border border-[#E30613]/60 text-rose-200 text-xs font-bold uppercase tracking-wider">
+            <span>⏰ 02:00 AM • Van Lang University Main Campus</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight tracking-tight">
+            VLU Art-Quest:<br/>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#ff4d5a] via-white to-[#38bdf8]">2:00 AM at the Van Lang Studio</span>
+          </h1>
+          <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+            The final project presentation is just <strong class="text-amber-300">15 minutes away</strong> at VLU Main Campus! A <em>rendering error</em> has scattered <strong class="text-sky-300">three pieces of the project</strong> across the studio.
+          </p>
+          <p class="text-slate-300 text-xs sm:text-sm">
+            Help the mascot complete three challenges, restore the project, and explore <strong>student culture, design identity, and studio practice</strong>. Finish to earn your <strong>VLU Student Explorer Card</strong>!
+          </p>
+
+          <!-- Player Name Input -->
+          <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 max-w-lg mx-auto lg:mx-0">
+            <input
+              id="playerNameInput"
+              type="text"
+              maxlength="24"
+              placeholder="Enter your name"
+              class="flex-1 px-4 py-3.5 rounded-2xl bg-[#2D2D2D]/90 border border-white/25 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-400/30 transition"
+            />
+            <button
+              onclick="startGame()"
+              class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#E30613] to-[#b8040f] hover:from-[#ff1a27] hover:to-[#E30613] text-white font-display font-extrabold text-base shadow-lg shadow-[#E30613]/40 border border-white/25 transition transform hover:scale-[1.03] active:scale-95 cursor-pointer shrink-0"
+            >
+              Start the quest! 🚀
+            </button>
+          </div>
+
+          <!-- 3 Pillars Preview -->
+          <div class="grid grid-cols-3 gap-2.5 pt-3">
+            <div class="glass-light rounded-2xl p-2.5 text-center">
+              <div class="text-amber-300 font-display font-extrabold text-xs sm:text-sm">Stage 1</div>
+              <div class="text-[11px] text-slate-300">Night Owl Culture</div>
+            </div>
+            <div class="glass-light rounded-2xl p-2.5 text-center">
+              <div class="text-rose-400 font-display font-extrabold text-xs sm:text-sm">Stage 2</div>
+              <div class="text-[11px] text-slate-300">Art & Design Identity</div>
+            </div>
+            <div class="glass-light rounded-2xl p-2.5 text-center">
+              <div class="text-sky-300 font-display font-extrabold text-xs sm:text-sm">Stage 3</div>
+              <div class="text-[11px] text-slate-300">Studio & iMac Lab</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACTIVE GAMEPLAY WRAPPER (STAGES 1, 2, 3) ==================== -->
+    <section id="screenGameplay" class="hidden space-y-4">
+
+      <!-- TOP BAR OF STAGE: Title + Mascot Dialogue Box -->
+      <div class="glass-panel rounded-3xl p-4 sm:p-5 flex flex-col md:flex-row items-center gap-4">
+        <!-- Dynamic Reaction Mascot Avatar -->
+        <div class="relative shrink-0 flex flex-col items-center">
+          <div id="hudMascotContainer" class="w-24 h-28 sm:w-28 sm:h-32 animate-float"></div>
+          <span id="mascotMoodBadge" class="mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#005B9E]/70 border border-sky-300/40 text-sky-100">
+            Ready ✨
+          </span>
+        </div>
+
+        <!-- Dialogue & Mission Info -->
+        <div class="flex-1 w-full space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="stagePillarTag" class="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#E30613] text-white">
+              STAGE 1 • STUDENT CULTURE
+            </span>
+            <span id="stageObjectiveCounter" class="px-3 py-1 rounded-full text-xs font-bold glass-light text-amber-300">
+              Items found: 0 / 4
+            </span>
+          </div>
+          <h2 id="stageTitle" class="text-xl sm:text-2xl font-black text-white">
+            Study Corner & Creative Lounge (2:00 AM)
+          </h2>
+          <!-- Glassmorphism Speech Bubble -->
+          <div class="rounded-2xl bg-white/10 border border-white/20 p-3.5 text-sm sm:text-base text-slate-100 leading-relaxed relative">
+            <p id="mascotDialogueText">
+              "Hi! I am the VLU Digital Art & Design mascot. Can you find the four studio essentials hidden around the room?"
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== STAGE 1: HIDDEN OBJECT (STUDIO NIGHT) ==================== -->
+      <div id="stage1Content" class="glass-panel rounded-3xl p-3 sm:p-5">
+        <!-- Interactive SVG Scene -->
+        <div class="relative w-full overflow-hidden rounded-2xl border border-white/20 shadow-2xl bg-[#1a1829]">
+          <svg id="stage1Svg" viewBox="0 0 900 460" class="w-full h-auto block">
+            <defs>
+              <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0f172a"/>
+                <stop offset="100%" stop-color="#1e293b"/>
+              </linearGradient>
+              <radialGradient id="lampGlow" cx="50%" cy="30%" r="65%">
+                <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.38"/>
+                <stop offset="60%" stop-color="#f59e0b" stop-opacity="0.1"/>
+                <stop offset="100%" stop-color="#1a1829" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="deskSurface" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#47382e"/>
+                <stop offset="100%" stop-color="#2b211b"/>
+              </linearGradient>
+              <linearGradient id="screenGlow" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#005B9E"/>
+                <stop offset="50%" stop-color="#0284c7"/>
+                <stop offset="100%" stop-color="#E30613"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Studio Wall -->
+            <rect width="900" height="460" fill="#232136"/>
+            <!-- VLU Campus 3 Window with Night View -->
+            <rect x="45" y="38" width="230" height="190" rx="14" fill="url(#nightSky)" stroke="#475569" stroke-width="5"/>
+            <line x1="160" y1="38" x2="160" y2="228" stroke="#475569" stroke-width="4"/>
+            <line x1="45" y1="133" x2="275" y2="133" stroke="#475569" stroke-width="4"/>
+            <!-- Moon & Stars -->
+            <circle cx="95" cy="80" r="16" fill="#fef08a" opacity="0.9"/>
+            <circle cx="102" cy="76" r="14" fill="#0f172a"/>
+            <circle cx="210" cy="70" r="2" fill="#fff"/>
+            <circle cx="235" cy="95" r="2.5" fill="#fff"/>
+            <circle cx="190" cy="108" r="1.8" fill="#fff"/>
+            <!-- Clock 02:00 AM on wall -->
+            <rect x="680" y="45" width="165" height="62" rx="12" fill="#18181b" stroke="#E30613" stroke-width="2.5"/>
+            <text x="762" y="84" fill="#ff4d5a" font-family="Nunito, sans-serif" font-weight="900" font-size="26" text-anchor="middle">02:00 AM</text>
+            <text x="762" y="100" fill="#94a3b8" font-family="Inter, sans-serif" font-size="9" text-anchor="middle">DEADLINE MODE: ON</text>
+
+            <!-- Warm Desk Lamp & Light Cone -->
+            <polygon points="435,85 210,360 660,360" fill="url(#lampGlow)"/>
+            <path d="M350 320 L380 120 L430 85" fill="none" stroke="#64748b" stroke-width="7" stroke-linecap="round"/>
+            <path d="M405 88 L465 88 L452 62 L418 62 Z" fill="#E30613"/>
+            <ellipse cx="435" cy="88" rx="28" ry="6" fill="#fef08a"/>
+
+            <!-- Pinboard on Wall -->
+            <rect x="315" y="125" width="320" height="150" rx="10" fill="#332c27" stroke="#574b42" stroke-width="4"/>
+            <rect x="335" y="142" width="75" height="55" rx="4" fill="#f8fafc" transform="rotate(-4 335 142)"/>
+            <circle cx="372" cy="168" r="14" fill="#E30613" opacity="0.8"/>
+            <rect x="435" y="148" width="85" height="60" rx="4" fill="#e0f2fe" transform="rotate(3 435 148)"/>
+            <path d="M448 188 Q475 155 505 185" fill="none" stroke="#005B9E" stroke-width="4"/>
+
+            <!-- Studio Desk -->
+            <rect x="0" y="315" width="900" height="145" fill="url(#deskSurface)"/>
+            <line x1="0" y1="315" x2="900" y2="315" stroke="#786151" stroke-width="4"/>
+
+            <!-- Main Desktop Monitor -->
+            <rect x="430" y="305" width="60" height="14" rx="3" fill="#94a3b8"/>
+            <rect x="450" y="275" width="20" height="32" fill="#64748b"/>
+            <rect x="345" y="155" width="230" height="130" rx="10" fill="#1e293b" stroke="#cbd5e1" stroke-width="5"/>
+            <rect x="355" y="165" width="210" height="106" rx="5" fill="url(#screenGlow)"/>
+            <text x="460" y="212" fill="#FFFFFF" font-family="Nunito, sans-serif" font-weight="900" font-size="16" text-anchor="middle">FINAL_PROJECT_V99.PSD</text>
+            <text x="460" y="232" fill="#fde047" font-family="Inter, sans-serif" font-weight="700" font-size="11" text-anchor="middle">RENDERING... 99% ERROR!</text>
+
+            <!-- Mechanical Keyboard -->
+            <polygon points="365,342 555,342 570,372 350,372" fill="#2D2D2D" stroke="#64748b" stroke-width="2"/>
+            <rect x="372" y="348" width="176" height="18" rx="3" fill="#475569"/>
+
+            <!-- ========== HIDDEN ITEM 1: MILK TEA ========== -->
+            <g id="item-coffee" class="hidden-item-hotspot" role="button" tabindex="0" aria-label="Milk Tea" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();collectItem('coffee')}" onclick="collectItem('coffee')"><rect class="mobile-hit" x="182" y="232" width="132" height="140" fill="transparent"/>
+              <!-- Subtle Halo Hint -->
+              <circle cx="245" cy="312" r="46" fill="#fbbf24" opacity="0.12"/>
+              <!-- Straw -->
+              <rect x="252" y="242" width="7" height="45" rx="3" fill="#E30613" transform="rotate(14 252 242)"/>
+              <!-- Cup Body -->
+              <polygon points="215,278 275,278 266,356 224,356" fill="#d99b66" stroke="#FFFFFF" stroke-width="2.5"/>
+              <!-- Ice Cubes -->
+              <rect x="225" y="285" width="16" height="14" rx="3" fill="#ffffff" opacity="0.7"/>
+              <rect x="246" y="288" width="17" height="13" rx="3" fill="#ffffff" opacity="0.65"/>
+              <!-- Cup Sleeve -->
+              <polygon points="218,305 272,305 269,334 221,334" fill="#2D2D2D"/>
+              <text x="245" y="323" fill="#fde047" font-family="Nunito, sans-serif" font-weight="900" font-size="10" text-anchor="middle">MILK TEA</text>
+              <!-- Dome Lid -->
+              <path d="M212 278 Q245 256 278 278 Z" fill="#f8fafc" opacity="0.9" stroke="#cbd5e1" stroke-width="2"/>
+            </g>
+
+            <!-- ========== HIDDEN ITEM 2: VLU BACKPACK ========== -->
+            <g id="item-tote" class="hidden-item-hotspot" role="button" tabindex="0" aria-label="VLU Backpack" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();collectItem('tote')}" onclick="collectItem('tote')"><rect class="mobile-hit" x="47" y="274" width="133" height="146" fill="transparent"/>
+              <title>VLU Backpack</title>
+              <circle cx="115" cy="345" r="56" fill="#38bdf8" opacity="0.12"/>
+              <rect x="57" y="278" width="121" height="140" fill="transparent"/>
+              <!-- Padded top handle and shoulder straps -->
+              <path d="M93 301 C94 274 136 274 138 301" fill="none" stroke="#0b1020" stroke-width="9" stroke-linecap="round"/>
+              <path d="M95 292 C102 282 129 282 136 292" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+              <path d="M80 311 Q53 325 61 387 M149 309 Q180 326 174 386" fill="none" stroke="#111827" stroke-width="10" stroke-linecap="round"/>
+              <!-- Front shell, rounded red trim, and navy organizer -->
+              <path d="M67 333 Q67 305 94 299 Q117 294 138 299 Q165 305 165 332 L169 395 Q169 414 152 416 H79 Q62 414 62 395 Z" fill="#20242d" stroke="#475569" stroke-width="2.6"/>
+              <path d="M72 322 Q75 308 94 305 Q118 301 137 305 Q155 308 160 322 Q137 316 115 317 Q91 316 72 322Z" fill="#E30613"/>
+              <path d="M64 389 Q76 399 92 400 H141 Q156 400 168 389 L167 397 Q166 412 152 414 H79 Q64 412 64 398Z" fill="#E30613"/>
+              <path d="M72 343 Q73 336 81 336 H149 Q158 336 158 344 L161 389 Q160 396 151 397 H81 Q71 397 71 389Z" fill="#14233e" stroke="#374151" stroke-width="1.6"/>
+              <path d="M78 348 H153" fill="none" stroke="#64748b" stroke-width="1.4"/>
+              <path d="M86 348 l-3 5" fill="none" stroke="#e2e8f0" stroke-width="1.8" stroke-linecap="round"/>
+              <!-- Side bottle pocket, inspired by the second reference -->
+              <path d="M163 355 h9 q4 0 4 4 l2 21 h-16 z" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
+              <rect x="166" y="351" width="7" height="4" rx="1" fill="#94a3b8"/>
+              <path d="M162 374 h16 l-3 17 h-13z" fill="#17233c" stroke="#475569" stroke-width="1.4"/>
+              <text x="116" y="370" fill="#f8fafc" font-family="Nunito, sans-serif" font-weight="900" font-size="10" text-anchor="middle" letter-spacing="0.55">VAN LANG</text>
+              <path d="M110 375 H122 V380 Q122 384 116 387 Q110 384 110 380Z" fill="#f8fafc"/>
+              <path d="M112.5 378.8 L115.5 382.4 L119.4 377.8" fill="none" stroke="#14233e" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+
+            <!-- ========== HIDDEN ITEM 3: WASHI TAPE & NEON STICKY NOTES ========== -->
+            <g id="item-washi" class="hidden-item-hotspot" role="button" tabindex="0" aria-label="Washi Tape & Notes" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();collectItem('washi')}" onclick="collectItem('washi')"><rect class="mobile-hit" x="503" y="155" width="147" height="135" fill="transparent"/>
+              <circle cx="575" cy="215" r="44" fill="#facc15" opacity="0.14"/>
+              <!-- Neon Sticky Notes -->
+              <rect x="545" y="172" width="46" height="46" rx="4" fill="#fde047" transform="rotate(6 545 172)"/>
+              <line x1="552" y1="186" x2="582" y2="189" stroke="#2D2D2D" stroke-width="2"/>
+              <line x1="551" y1="196" x2="578" y2="199" stroke="#2D2D2D" stroke-width="2"/>
+              <!-- Washi Tape Strip -->
+              <rect x="556" y="166" width="24" height="9" fill="#E30613" opacity="0.85" transform="rotate(-12 556 166)"/>
+              <!-- Washi Tape Rolls on Desk -->
+              <g transform="translate(585, 228)">
+                <circle cx="16" cy="16" r="15" fill="#E30613" stroke="#fff" stroke-width="1.5"/>
+                <circle cx="16" cy="16" r="6" fill="#332c27"/>
+                <circle cx="38" cy="22" r="13" fill="#005B9E" stroke="#fff" stroke-width="1.5"/>
+                <circle cx="38" cy="22" r="5" fill="#332c27"/>
+              </g>
+            </g>
+
+            <!-- ========== HIDDEN ITEM 4: WACOM TABLET & STYLUS ========== -->
+            <g id="item-wacom" class="hidden-item-hotspot" role="button" tabindex="0" aria-label="Wacom Tablet" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();collectItem('wacom')}" onclick="collectItem('wacom')"><rect class="mobile-hit" x="643" y="279" width="185" height="142" fill="transparent"/>
+              <circle cx="730" cy="355" r="65" fill="#38bdf8" opacity="0.12"/>
+              <!-- Tablet Body -->
+              <rect x="645" y="318" width="165" height="96" rx="10" fill="#2D2D2D" stroke="#94a3b8" stroke-width="2.5" transform="rotate(-6 645 318)"/>
+              <!-- Active Drawing Area -->
+              <rect x="668" y="326" width="128" height="76" rx="5" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" transform="rotate(-6 668 326)"/>
+              <!-- Express Keys -->
+              <rect x="653" y="332" width="7" height="14" rx="2" fill="#E30613" transform="rotate(-6 653 332)"/>
+              <rect x="655" y="352" width="7" height="14" rx="2" fill="#005B9E" transform="rotate(-6 655 352)"/>
+              <rect x="657" y="372" width="7" height="14" rx="2" fill="#64748b" transform="rotate(-6 657 372)"/>
+              <!-- Glowing Bezier Curve on Tablet -->
+              <path d="M685 375 C705 335, 745 385, 775 342" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+              <!-- Stylus Pen resting on tablet -->
+              <g transform="translate(755, 305) rotate(32)">
+                <rect x="0" y="0" width="95" height="9" rx="4.5" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+                <rect x="28" y="0" width="18" height="9" fill="#E30613"/>
+                <polygon points="95,1 108,4.5 95,8" fill="#005B9E"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Bottom Item Checklist Pills -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-3.5">
+          <div id="pill-coffee" class="glass-light rounded-2xl p-2.5 flex items-center gap-2.5 border border-white/15 transition">
+            <span class="text-xl">🧋</span>
+            <div class="text-xs">
+              <div class="font-bold text-white">Milk Tea</div>
+              <div class="text-[10px] text-slate-300">Studio Break</div>
+            </div>
+          </div>
+          <div id="pill-tote" class="glass-light rounded-2xl p-2.5 flex items-center gap-2.5 border border-white/15 transition">
+            <span class="text-xl">🎒</span>
+            <div class="text-xs">
+              <div class="font-bold text-white">VLU Backpack</div>
+              <div class="text-[10px] text-slate-300">Studio Supplies</div>
+            </div>
+          </div>
+          <div id="pill-washi" class="glass-light rounded-2xl p-2.5 flex items-center gap-2.5 border border-white/15 transition">
+            <span class="text-xl">🗒️</span>
+            <div class="text-xs">
+              <div class="font-bold text-white">Washi Tape & Notes</div>
+              <div class="text-[10px] text-slate-300">Organized Chaos</div>
+            </div>
+          </div>
+          <div id="pill-wacom" class="glass-light rounded-2xl p-2.5 flex items-center gap-2.5 border border-white/15 transition">
+            <span class="text-xl">🖊️</span>
+            <div class="text-xs">
+              <div class="font-bold text-white">Wacom Tablet</div>
+              <div class="text-[10px] text-slate-300">Digital Pen Display</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== STAGE 2: COLOR & SHAPE PUZZLE (STUDIO ART & TECH) ==================== -->
+      <div id="stage2Content" class="hidden glass-panel rounded-3xl p-4 sm:p-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Left: Interactive Mascot Blueprint Canvas -->
+          <div class="lg:col-span-6 flex flex-col items-center">
+            <div class="w-full max-w-sm rounded-3xl bg-gradient-to-b from-slate-800/90 to-slate-900/95 border border-white/20 p-5 flex flex-col items-center relative overflow-hidden shadow-inner">
+              <!-- Blueprint Grid Lines -->
+              <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(#38bdf8 1px, transparent 1px); background-size: 16px 16px;"></div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-sky-300 mb-2 z-10">
+                3D Art Toy • Restore Color & Form
+              </span>
+              <!-- Interactive Mascot Puzzle SVG -->
+              <svg id="stage2MascotSvg" viewBox="0 0 260 290" class="w-56 sm:w-64 h-auto z-10 drop-shadow-2xl">
+                <!-- Back Wave Aura Preview -->
+                <circle cx="130" cy="118" r="76" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="2" stroke-dasharray="5 5"/>
+                <!-- Crest (Mào Chim Lạc / Ngọn lửa sáng tạo) - Part 1 -->
+                <path id="p2-crest" d="M108 52 C104 22, 138 12, 152 34 C156 40, 148 46, 156 45 C164 44, 164 56, 150 58 Z"
+                  fill="#475569" stroke="#FFFFFF" stroke-width="2.5" class="transition-colors duration-500"/>
+                <!-- Head Outer Ring (Dải sóng Đỏ - Trắng - Xanh) - Part 2 -->
+                <circle id="p2-headring-blue" cx="130" cy="118" r="68" fill="#475569" stroke="#FFFFFF" stroke-width="2.5" class="transition-colors duration-500"/>
+                <path id="p2-headring-red" d="M130 50 A68 68 0 0 1 198 118 L130 118 Z" fill="#64748b" class="transition-colors duration-500"/>
+                <!-- White Face -->
+                <ellipse cx="130" cy="122" rx="55" ry="52" fill="#FFFFFF"/>
+                <!-- Eyes -->
+                <ellipse cx="108" cy="118" rx="10" ry="13" fill="#0f172a"/>
+                <circle cx="105" cy="113" r="3.5" fill="#FFFFFF"/>
+                <ellipse cx="152" cy="118" rx="10" ry="13" fill="#0f172a"/>
+                <circle cx="149" cy="113" r="3.5" fill="#FFFFFF"/>
+                <!-- Smile -->
+                <path d="M121 138 Q130 147 139 138" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+                <!-- Cheeks -->
+                <ellipse cx="95" cy="132" rx="7" ry="4" fill="#fda4af" opacity="0.6"/>
+                <ellipse cx="165" cy="132" rx="7" ry="4" fill="#fda4af" opacity="0.6"/>
+
+                <!-- Hoodie Body - Part 3 -->
+                <path id="p2-hoodie" d="M82 178 C82 168, 178 168, 178 178 L186 232 C186 238, 180 242, 174 242 L86 242 C80 242, 74 238, 74 232 Z"
+                  fill="#475569" stroke="#FFFFFF" stroke-width="2.5" class="transition-colors duration-500"/>
+                <!-- Sleeves -->
+                <path id="p2-sleeve-l" d="M80 176 L46 196 L54 212 L82 198 Z" fill="#475569" stroke="#FFFFFF" stroke-width="2" class="transition-colors duration-500"/>
+                <path id="p2-sleeve-r" d="M180 176 L214 196 L206 212 L178 198 Z" fill="#475569" stroke="#FFFFFF" stroke-width="2" class="transition-colors duration-500"/>
+                <!-- Zipper -->
+                <line x1="130" y1="172" x2="130" y2="242" stroke="#991b1b" stroke-width="2.5"/>
+                <!-- VLU Wing Shield on Left Chest -->
+                <g transform="translate(144, 190)">
+                  <rect x="0" y="0" width="20" height="4" rx="1" fill="#FFFFFF"/>
+                  <path d="M0 6 H20 V15 C20 21 10 25 10 25 C10 25 0 21 0 15 Z" fill="#FFFFFF"/>
+                  <path d="M3 9 L10 20 L18 9 L12 11 L10 15 L7 10 Z" fill="#E30613"/>
+                </g>
+                <!-- Pants -->
+                <rect x="88" y="242" width="36" height="32" rx="8" fill="#005B9E" stroke="#FFFFFF" stroke-width="2"/>
+                <rect x="136" y="242" width="36" height="32" rx="8" fill="#005B9E" stroke="#FFFFFF" stroke-width="2"/>
+              </svg>
+
+              <!-- Progress Status of Painting -->
+              <div class="mt-3 flex items-center gap-2 z-10">
+                <span id="p2StepDot1" class="w-3 h-3 rounded-full bg-slate-600 border border-white/40"></span>
+                <span id="p2StepDot2" class="w-3 h-3 rounded-full bg-slate-600 border border-white/40"></span>
+                <span id="p2StepDot3" class="w-3 h-3 rounded-full bg-slate-600 border border-white/40"></span>
+                <span id="p2StatusLabel" class="text-xs text-slate-300 ml-1">Digital brush inactive</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Digital Brush & Pigment Palette Selection -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="glass-light rounded-2xl p-4 border border-sky-400/30">
+              <h3 class="font-display font-extrabold text-base sm:text-lg text-amber-300 mb-1">
+                🖌️ Traditional & Digital Palette
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-200">
+                Follow the clues and choose <strong class="text-white">three design elements</strong> in order to restore the VLU mascot:
+              </p>
+              <div id="p2CurrentPrompt" class="mt-2.5 px-3.5 py-2.5 rounded-xl bg-[#005B9E]/35 border border-sky-400/50 text-xs sm:text-sm font-bold text-white">
+                Step 1/3: Choose the color of the <span class="text-rose-400 underline">Creative Flame & Lạc Bird Crest</span> on top of the head!
+              </div>
+            </div>
+
+            <!-- Choice Buttons Grid (Includes 3 correct + 1 distractor to keep it engaging) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button id="btnPalette1" onclick="selectStage2Option(1)" class="glass-light hover:bg-white/15 p-3.5 rounded-2xl border border-white/20 text-left flex items-center gap-3 transition transform hover:scale-[1.02] cursor-pointer">
+                <div class="w-11 h-11 rounded-xl bg-[#E30613] border-2 border-white shadow-md shrink-0 flex items-center justify-center font-black text-xs">
+                  #E30613
+                </div>
+                <div>
+                  <div class="font-display font-extrabold text-sm text-white">Van Lang Red & Lạc Bird Crest</div>
+                  <div class="text-[11px] text-slate-300">Creative Energy & Vietnamese Heritage</div>
+                </div>
+              </button>
+
+              <button id="btnPalette2" onclick="selectStage2Option(2)" class="glass-light hover:bg-white/15 p-3.5 rounded-2xl border border-white/20 text-left flex items-center gap-3 transition transform hover:scale-[1.02] cursor-pointer">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-[#005B9E] via-white to-[#E30613] border-2 border-white shadow-md shrink-0 flex items-center justify-center font-black text-[10px] text-slate-900">
+                  WAVE
+                </div>
+                <div>
+                  <div class="font-display font-extrabold text-sm text-white">Blue, White & Red Waves</div>
+                  <div class="text-[11px] text-slate-300">Digital Thinking (#005B9E) & Balance</div>
+                </div>
+              </button>
+
+              <button id="btnPalette3" onclick="selectStage2Option(3)" class="glass-light hover:bg-white/15 p-3.5 rounded-2xl border border-white/20 text-left flex items-center gap-3 transition transform hover:scale-[1.02] cursor-pointer">
+                <div class="w-11 h-11 rounded-xl bg-[#E30613] border-2 border-white shadow-md shrink-0 flex items-center justify-center">
+                  <svg viewBox="0 0 24 26" class="w-6 h-6">
+                    <rect x="4" y="2" width="16" height="4" fill="#fff"/>
+                    <path d="M4 8 H20 V16 C20 21 12 24 12 24 C12 24 4 21 4 16 Z" fill="#fff"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-display font-extrabold text-sm text-white">Red Hoodie & VLU Shield</div>
+                  <div class="text-[11px] text-slate-300">VLU Digital Art & Design Student Identity</div>
+                </div>
+              </button>
+
+              <button id="btnPaletteDistractor" onclick="selectStage2Option(99)" class="glass-light hover:bg-white/15 p-3.5 rounded-2xl border border-white/20 text-left flex items-center gap-3 transition transform hover:scale-[1.02] cursor-pointer">
+                <div class="w-11 h-11 rounded-xl bg-emerald-600 border-2 border-white/60 shadow-md shrink-0 flex items-center justify-center font-black text-xs">
+                  #10B981
+                </div>
+                <div>
+                  <div class="font-display font-extrabold text-sm text-slate-200">Default Green</div>
+                  <div class="text-[11px] text-slate-400">Placeholder Color</div>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== STAGE 3: IMAC LAB PIPELINE CHALLENGE (30s TIMER) ==================== -->
+      <div id="stage3Content" class="hidden glass-panel rounded-3xl p-4 sm:p-6 space-y-5">
+        <!-- iMac Monitor Header Bar -->
+        <div class="rounded-2xl bg-[#2D2D2D] border border-white/20 p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="flex gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-[#E30613]"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-sm sm:text-base text-white">
+                🖥️ Studio VLU • Production Challenge
+              </div>
+              <div class="text-xs text-slate-300">
+                Pick a track, then put its <strong>four production steps</strong> in order.
+              </div>
+            </div>
+          </div>
+
+          <!-- 30s Countdown Timer -->
+          <div class="flex items-center gap-3 bg-black/40 px-4 py-2 rounded-2xl border border-rose-500/40">
+            <span class="text-xs font-semibold text-rose-300 uppercase">Time left:</span>
+            <span id="stage3TimerText" class="font-display font-black text-2xl text-amber-300 tabular-nums">30s</span>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-slate-900/70 border border-white/20 p-3 sm:p-4">
+          <p class="text-sm font-extrabold text-white mb-2">Pick a track</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button type="button" id="route-game" aria-pressed="false" onclick="loadStage3('game')" class="rounded-xl border border-white/20 bg-white/5 px-4 py-3 text-left text-sm text-white">
+              <strong>Animation & Games</strong><br><span class="text-xs text-slate-300">Characters, environments, interaction and animation</span>
+            </button>
+            <button type="button" id="route-film" aria-pressed="false" onclick="loadStage3('film')" class="rounded-xl border border-white/20 bg-white/5 px-4 py-3 text-left text-sm text-white">
+              <strong>Media Production</strong><br><span class="text-xs text-slate-300">Short films, TV commercials and viral videos</span>
+            </button>
+          </div>
+        </div>
+
+        <section id="gameStudioTabs" class="rounded-2xl border border-white/20 bg-slate-900/60 p-3 sm:p-4">
+          <p class="text-xs font-bold text-sky-300 mb-2">Explore Animation & Games</p>
+          <div role="tablist" aria-label="Animation & Games topics" class="grid grid-cols-2 gap-2">
+            <button type="button" role="tab" id="topic-character" aria-controls="panel-character" aria-selected="true" onclick="selectStudioTopic('character')" onkeydown="switchStudioTab(event)" class="rounded-xl px-3 py-2.5 text-left text-sm font-bold bg-sky-800 text-white">2D Character Design</button>
+            <button type="button" role="tab" id="topic-animation" aria-controls="panel-animation" aria-selected="false" tabindex="-1" onclick="selectStudioTopic('animation')" onkeydown="switchStudioTab(event)" class="rounded-xl px-3 py-2.5 text-left text-sm font-bold bg-white/10 text-slate-200">2D Animation</button>
+          </div>
+          <div role="tabpanel" tabindex="0" id="panel-character" aria-labelledby="topic-character" class="pt-3 text-sm text-slate-200">
+            <p><strong>2D Character Design:</strong> Sketch silhouettes, choose colors, and draw different views and expressions so the character is easy to recognize. Try two silhouettes for the VLU mascot and pick the one that best shows its personality.</p>
+          </div>
+          <div role="tabpanel" tabindex="0" id="panel-animation" aria-labelledby="topic-animation" class="hidden pt-3 text-sm text-slate-200">
+            <p><strong>2D Animation:</strong> Use key poses, timing and in-between frames to bring a character to life. Try animating the VLU mascot waving with three key poses.</p>
+          </div>
+        </section>
+
+        <!-- Render Progress Bar -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-xs font-bold">
+            <span class="text-sky-300">Project progress</span>
+            <span id="renderPercentText" class="text-white">0%</span>
+          </div>
+          <div class="w-full h-4 bg-slate-800 rounded-full overflow-hidden border border-white/20 p-0.5">
+            <div id="renderProgressBar" class="h-full bg-gradient-to-r from-[#005B9E] via-sky-400 to-emerald-400 rounded-full transition-all duration-500" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- 4 Pipeline Slots (Selected Order) -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div id="slot-1" class="rounded-2xl border-2 border-dashed border-white/25 bg-white/5 p-3 text-center min-h-[76px] flex flex-col justify-center">
+            <span class="text-[11px] font-bold text-slate-400">STEP 1</span>
+            <span class="text-xs text-slate-300 mt-0.5">Choose a step</span>
+          </div>
+          <div id="slot-2" class="rounded-2xl border-2 border-dashed border-white/25 bg-white/5 p-3 text-center min-h-[76px] flex flex-col justify-center">
+            <span class="text-[11px] font-bold text-slate-400">STEP 2</span>
+            <span class="text-xs text-slate-300 mt-0.5">Choose a step</span>
+          </div>
+          <div id="slot-3" class="rounded-2xl border-2 border-dashed border-white/25 bg-white/5 p-3 text-center min-h-[76px] flex flex-col justify-center">
+            <span class="text-[11px] font-bold text-slate-400">STEP 3</span>
+            <span class="text-xs text-slate-300 mt-0.5">Choose a step</span>
+          </div>
+          <div id="slot-4" class="rounded-2xl border-2 border-dashed border-white/25 bg-white/5 p-3 text-center min-h-[76px] flex flex-col justify-center">
+            <span class="text-[11px] font-bold text-slate-400">STEP 4</span>
+            <span class="text-xs text-slate-300 mt-0.5">Choose a step</span>
+          </div>
+        </div>
+
+        <!-- Shuffled Pipeline Action Cards -->
+        <div id="pipelineChoicesContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <!-- Populated dynamically in shuffled order -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== SCREEN 4: ENDING & REWARDS ==================== -->
+    <section id="screenEnding" class="hidden space-y-6">
+      <!-- Celebration Header -->
+      <div class="glass-panel rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden">
+        <div class="absolute inset-0 holo-shimmer opacity-20 pointer-events-none"></div>
+        <div class="relative z-10 max-w-2xl mx-auto space-y-2">
+          <span class="inline-block px-4 py-1 rounded-full bg-emerald-500/25 border border-emerald-400/50 text-emerald-300 text-xs font-extrabold uppercase tracking-wider">
+            🎉 Render Complete • Just in Time for the Presentation!
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-black text-white">
+            Congratulations, <span id="endingPlayerNameTitle" class="text-amber-300">Creative Rookie</span>!
+          </h2>
+          <p class="text-slate-200 text-sm sm:text-base">
+            You helped the Virtual Cultural Ambassador save the project and unlock all <strong>three Art Cards</strong> from the Digital Art & Design program at Van Lang University.
+          </p>
+        </div>
+      </div>
+
+      <!-- Grid: Collectible 3 Hologram Art Cards + VLU Trainee Student Card -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left 7 Cols: 3 Interactive Flippable Hologram Art Cards -->
+        <div class="lg:col-span-7 glass-panel rounded-3xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-extrabold text-lg text-white flex items-center gap-2">
+              <span class="text-amber-300">✦</span> Your Three Digital Art & Design Hologram Cards
+            </h3>
+            <span class="text-[11px] text-sky-300 font-medium">(Tap a card to flip it)</span>
+          </div>
+
+          <div id="endingCardsGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Official VLU Digital Art & Design Trainee Card -->
+        <div class="lg:col-span-5 glass-panel rounded-3xl p-5 space-y-4">
+          <h3 class="font-display font-extrabold text-lg text-white flex items-center gap-2">
+            <span class="text-rose-400">🪪</span> VLU Digital Art & Design Student Explorer Card
+          </h3>
+
+          <!-- ID Card Visual -->
+          <div id="studentIdCard" class="rounded-3xl holo-border p-5 relative overflow-hidden bg-gradient-to-br from-[#1e293b] via-[#0f172a] to-[#005B9E]/60 shadow-2xl">
+            <div class="absolute inset-0 holo-shimmer opacity-30 pointer-events-none"></div>
+            <div class="relative z-10 space-y-4">
+              <!-- Card Top Header -->
+              <div class="flex items-center justify-between border-b border-white/20 pb-3">
+                <div class="flex items-center gap-2">
+                  <div class="w-8 h-8 rounded-lg bg-[#E30613] flex items-center justify-center border border-white/30">
+                    <svg viewBox="0 0 40 44" class="w-5 h-5">
+                      <rect x="6" y="4" width="28" height="6" rx="1.5" fill="#FFFFFF"/>
+                      <path d="M6 13 H34 V26 C34 35 20 41 20 41 C20 41 6 35 6 26 Z" fill="#FFFFFF"/>
+                      <path d="M10 18 L20 34 L31 18 L23 21 L20 27 L16 20 Z" fill="#E30613"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="font-display font-black text-xs tracking-wider text-white">VAN LANG UNIVERSITY</div>
+                    <div class="text-[10px] text-sky-300 font-semibold">Faculty of Arts & Design • Digital Art & Design</div>
+                  </div>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-[#E30613] text-[10px] font-extrabold text-white">
+                  2026 PASS
+                </span>
+              </div>
+
+              <!-- Card Middle: Mascot Celebrate + Student Info -->
+              <div class="flex items-center gap-3.5">
+                <div id="endingMascotContainer" class="w-24 h-28 shrink-0"></div>
+                <div class="space-y-1.5 text-left">
+                  <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Student Explorer Name</div>
+                  <div id="cardStudentName" class="font-display font-black text-lg sm:text-xl text-white leading-tight">
+                    Creative Rookie
+                  </div>
+                  <div class="text-xs text-sky-300 font-mono font-bold" id="cardStudentCode">
+                    MSSV: VLU-DAD-2026
+                  </div>
+                  <div class="inline-block px-2.5 py-1 rounded-lg bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[11px] font-bold">
+                    🏆 Rank: Outstanding Creator
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card Bottom -->
+              <div class="pt-2 border-t border-white/15 flex items-center justify-between text-[10px] text-slate-300">
+                <span>Major: Digital Art & Design</span>
+                <span class="font-bold text-white">Main Campus • VLU</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+            <button
+              onclick="openMajorInfoModal()"
+              class="px-4 py-3 rounded-2xl bg-gradient-to-r from-[#005B9E] to-sky-600 hover:from-sky-500 hover:to-[#005B9E] text-white font-display font-extrabold text-xs sm:text-sm shadow-lg transition cursor-pointer flex items-center justify-center gap-1.5"
+            >
+              <span>🎓</span> About Digital Art & Design at VLU
+            </button>
+            <button
+              onclick="restartGame()"
+              class="px-4 py-3 rounded-2xl glass-light hover:bg-white/20 text-white font-display font-extrabold text-xs sm:text-sm border border-white/25 transition cursor-pointer flex items-center justify-center gap-1.5"
+            >
+              <span>🔄</span> Play Again
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="text-center py-3 px-4 text-[11px] text-slate-400 border-t border-white/10">
+    Virtual Cultural Ambassador & Gamification Project • Digital Art & Design, Van Lang University (VLU)
+  </footer>
+
+  <!-- ==================== MODAL 1: STAGE UNLOCKED ART CARD POPUP ==================== -->
+  <div id="unlockModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-panel holo-border rounded-3xl max-w-md w-full p-6 text-center space-y-4 relative overflow-hidden transform transition-all">
+      <div class="absolute inset-0 holo-shimmer opacity-25 pointer-events-none"></div>
+      <div class="relative z-10 space-y-3">
+        <div class="inline-block px-3.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-300 text-xs font-extrabold uppercase tracking-wider">
+          ✦ New Art Card Unlocked!
+        </div>
+        <div id="modalCardBadge" class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-tr from-[#E30613] to-[#005B9E] flex items-center justify-center text-3xl shadow-xl border border-white/30">
+          🦉
+        </div>
+        <h3 id="modalCardTitle" class="font-display font-black text-xl sm:text-2xl text-white">
+          Art Card #1
+        </h3>
+        <p id="modalCardSubtitle" class="text-xs font-bold uppercase tracking-wider text-sky-300">
+          Pillar: Student Culture
+        </p>
+        <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5 text-xs sm:text-sm text-slate-100 text-left leading-relaxed" id="modalCardDesc">
+          About the program
+        </div>
+        <button
+          id="modalNextBtn"
+          onclick="proceedAfterUnlock()"
+          class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#E30613] to-[#005B9E] hover:opacity-95 text-white font-display font-extrabold text-sm sm:text-base shadow-lg border border-white/25 transition cursor-pointer"
+        >
+          Continue the quest →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: COLLECTION & MAJOR INFO MODAL ==================== -->
+  <div id="infoModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-panel rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 space-y-4 relative border border-white/20">
+      <div class="flex items-center justify-between border-b border-white/15 pb-3">
+        <h3 id="infoModalTitle" class="font-display font-black text-xl text-white">
+          About Digital Art & Design at VLU
+        </h3>
+        <button onclick="closeInfoModal()" class="w-8 h-8 rounded-full glass-light hover:bg-white/20 flex items-center justify-center text-white font-bold cursor-pointer">
+          ✕
+        </button>
+      </div>
+      <div id="infoModalBody" class="space-y-3 text-sm text-slate-200 leading-relaxed">
+        <!-- Dynamic Content -->
+      </div>
+      <div class="pt-2 text-right">
+        <button onclick="closeInfoModal()" class="px-5 py-2.5 rounded-xl bg-[#E30613] hover:bg-rose-600 text-white font-display font-bold text-sm cursor-pointer">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. WEB AUDIO API SYNTHESIZER (NO EXTERNAL SOUND URLS)
+       ========================================================================== */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playTone(freq, type = 'sine', duration = 0.15, gainVal = 0.14, delay = 0) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(gainVal, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + duration);
+      } catch (e) {
+        // Ignore audio errors on restricted environments
+      }
+    }
+
+    function sfxClick() {
+      playTone(520, 'triangle', 0.08, 0.12);
+    }
+
+    function sfxCollect() {
+      playTone(587.33, 'sine', 0.14, 0.16, 0);
+      playTone(880, 'sine', 0.22, 0.18, 0.09);
+    }
+
+    function sfxError() {
+      playTone(190, 'sawtooth', 0.18, 0.14, 0);
+      playTone(150, 'sawtooth', 0.22, 0.14, 0.1);
+    }
+
+    function sfxStageComplete() {
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((n, idx) => playTone(n, 'triangle', 0.26, 0.16, idx * 0.1));
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('iconSoundOn').classList.toggle('hidden', !soundEnabled);
+      document.getElementById('iconSoundOff').classList.toggle('hidden', soundEnabled);
+      if (soundEnabled) sfxClick();
+    }
+
+    /* ==========================================================================
+       2. VLU MASCOT VECTOR GENERATOR (DYNAMIC REACTIONS)
+       Moods: 'excited' (Ready), 'thinking' (Suy nghĩ), 'panic' (Chạy deadline), 'celebrate' (Ăn mừng)
+       ========================================================================== */
+    function renderMascotSVG(mood = 'excited') {
+      let eyesMarkup = '';
+      let mouthMarkup = '';
+      let extraMarkup = '';
+
+      if (mood === 'excited') {
+        eyesMarkup = `
+          <ellipse cx="78" cy="96" rx="9" ry="12" fill="#0f172a"/>
+          <circle cx="78" cy="98" r="5.5" fill="#005B9E"/>
+          <circle cx="75" cy="91" r="3.2" fill="#FFFFFF"/>
+          <circle cx="81" cy="100" r="1.5" fill="#FFFFFF"/>
+          <ellipse cx="122" cy="96" rx="9" ry="12" fill="#0f172a"/>
+          <circle cx="122" cy="98" r="5.5" fill="#005B9E"/>
+          <circle cx="119" cy="91" r="3.2" fill="#FFFFFF"/>
+          <circle cx="125" cy="100" r="1.5" fill="#FFFFFF"/>
+        `;
+        mouthMarkup = `
+          <path d="M91 114 Q100 125 109 114 Z" fill="#E30613" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+        `;
+      } else if (mood === 'thinking') {
+        eyesMarkup = `
+          <ellipse cx="78" cy="94" rx="8.5" ry="11" fill="#0f172a"/>
+          <circle cx="76" cy="90" r="3" fill="#FFFFFF"/>
+          <ellipse cx="122" cy="94" rx="8.5" ry="11" fill="#0f172a"/>
+          <circle cx="120" cy="90" r="3" fill="#FFFFFF"/>
+          <path d="M68 80 Q78 76 86 81" fill="none" stroke="#005B9E" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M114 78 Q123 73 132 79" fill="none" stroke="#005B9E" stroke-width="2.5" stroke-linecap="round"/>
+        `;
+        mouthMarkup = `
+          <path d="M94 116 Q101 113 107 117" fill="none" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+        `;
+        extraMarkup = `
+          <circle cx="148" cy="64" r="4" fill="#38bdf8" opacity="0.85"/>
+          <circle cx="158" cy="52" r="6" fill="#38bdf8" opacity="0.9"/>
+          <text x="158" y="55" fill="#fff" font-size="8" font-weight="bold" text-anchor="middle">?</text>
+        `;
+      } else if (mood === 'panic') {
+        eyesMarkup = `
+          <circle cx="78" cy="96" r="10" fill="#FFFFFF" stroke="#0f172a" stroke-width="2.5"/>
+          <circle cx="78" cy="96" r="4" fill="#005B9E"/>
+          <circle cx="122" cy="96" r="10" fill="#FFFFFF" stroke="#0f172a" stroke-width="2.5"/>
+          <circle cx="122" cy="96" r="4" fill="#005B9E"/>
+          <path d="M67 83 L87 87" stroke="#005B9E" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M133 83 L113 87" stroke="#005B9E" stroke-width="2.5" stroke-linecap="round"/>
+        `;
+        mouthMarkup = `
+          <ellipse cx="100" cy="117" rx="8" ry="6" fill="#E30613" stroke="#1e293b" stroke-width="2"/>
+        `;
+        // Sweat drops
+        extraMarkup = `
+          <path d="M145 78 C145 78, 151 87, 151 91 A6 6 0 1 1 139 91 C139 87, 145 78, 145 78 Z" fill="#38bdf8"/>
+          <path d="M52 86 C52 86, 56 93, 56 96 A4 4 0 1 1 48 96 C48 93, 52 86, 52 86 Z" fill="#38bdf8"/>
+        `;
+      } else if (mood === 'celebrate') {
+        // Star Eyes
+        eyesMarkup = `
+          <polygon points="78,84 81,92 89,92 83,97 85,105 78,100 71,105 73,97 67,92 75,92" fill="#facc15" stroke="#b45309" stroke-width="1"/>
+          <polygon points="122,84 125,92 133,92 127,97 129,105 122,100 115,105 117,97 111,92 119,92" fill="#facc15" stroke="#b45309" stroke-width="1"/>
+        `;
+        mouthMarkup = `
+          <path d="M89 113 Q100 127 111 113 Z" fill="#E30613" stroke="#1e293b" stroke-width="2"/>
+        `;
+        extraMarkup = `
+          <circle cx="42" cy="52" r="4" fill="#E30613"/>
+          <circle cx="160" cy="48" r="4.5" fill="#facc15"/>
+          <circle cx="166" cy="74" r="3.5" fill="#38bdf8"/>
+          <circle cx="36" cy="80" r="3.5" fill="#38bdf8"/>
+        `;
+      }
+
+      const leftArm = mood === 'celebrate'
+        ? `<path d="M58 148 L32 122 L42 112 L64 138 Z" fill="#E30613"/><circle cx="35" cy="115" r="7" fill="#005B9E"/>`
+        : `<path d="M58 148 L30 156 L33 170 L60 163 Z" fill="#E30613"/><circle cx="29" cy="163" r="7" fill="#005B9E"/>`;
+
+      const rightArm = mood === 'celebrate'
+        ? `<path d="M142 148 L168 122 L158 112 L136 138 Z" fill="#E30613"/><circle cx="165" cy="115" r="7" fill="#005B9E"/>`
+        : `<path d="M142 148 L170 156 L167 170 L140 163 Z" fill="#E30613"/><circle cx="171" cy="163" r="7" fill="#005B9E"/>`;
+
+      return `
+        <svg viewBox="0 0 200 245" class="w-full h-full drop-shadow-xl">
+          <!-- Shadow -->
+          <ellipse cx="100" cy="235" rx="44" ry="7" fill="rgba(0,0,0,0.4)"/>
+
+          <!-- Lac Bird / Flame Red Crest (#E30613) -->
+          <path d="M82 44 C78 16, 108 8, 120 28 C124 34, 117 39, 124 38 C131 37, 131 48, 118 50 Z" fill="#E30613"/>
+          <path d="M88 38 C87 22, 105 17, 112 29" fill="none" stroke="#ff6b75" stroke-width="2.5" stroke-linecap="round"/>
+
+          <!-- Head Outer Blue-Red Wave Rim -->
+          <circle cx="100" cy="96" r="56" fill="#005B9E"/>
+          <path d="M100 40 A56 56 0 0 1 156 96 L100 96 Z" fill="#E30613"/>
+
+          <!-- Inner White Face -->
+          <ellipse cx="100" cy="99" rx="46" ry="44" fill="#FFFFFF"/>
+
+          <!-- Cheeks -->
+          <ellipse cx="69" cy="108" rx="6" ry="3.5" fill="#fda4af" opacity="0.7"/>
+          <ellipse cx="131" cy="108" rx="6" ry="3.5" fill="#fda4af" opacity="0.7"/>
+
+          <!-- Dynamic Eyes & Mouth -->
+          ${eyesMarkup}
+          ${mouthMarkup}
+
+          <!-- Arms -->
+          ${leftArm}
+          ${rightArm}
+
+          <!-- Red Hoodie (#E30613) -->
+          <path d="M60 146 C60 138, 140 138, 140 146 L146 192 C146 197, 141 200, 136 200 L64 200 C59 200, 54 197, 54 192 Z" fill="#E30613"/>
+          <!-- Collar Blue Inner -->
+          <path d="M84 140 L100 154 L116 140 Z" fill="#005B9E"/>
+          <!-- Zipper Line -->
+          <line x1="100" y1="152" x2="100" y2="200" stroke="#991b1b" stroke-width="2.5"/>
+          <!-- Hoodie Pockets -->
+          <path d="M66 174 L88 174 L88 195 L66 195 Z" fill="none" stroke="#b91c1c" stroke-width="1.8" rx="3"/>
+          <path d="M112 174 L134 174 L134 195 L112 195 Z" fill="none" stroke="#b91c1c" stroke-width="1.8" rx="3"/>
+
+          <!-- VLU Wing Shield Logo on Left Chest -->
+          <g transform="translate(111, 154)">
+            <rect x="0" y="0" width="18" height="3.5" rx="1" fill="#FFFFFF"/>
+            <path d="M0 5 H18 V13 C18 18.5 9 22 9 22 C9 22 0 18.5 0 13 Z" fill="#FFFFFF"/>
+            <path d="M2.5 8 L9 17.5 L16 8 L11 10 L9 13.5 L6.5 9 Z" fill="#E30613"/>
+          </g>
+
+          <!-- Blue Athletic Pants (#005B9E) with Red Stripes -->
+          <rect x="65" y="200" width="30" height="24" rx="6" fill="#005B9E"/>
+          <rect x="105" y="200" width="30" height="24" rx="6" fill="#005B9E"/>
+          <line x1="67" y1="202" x2="67" y2="222" stroke="#E30613" stroke-width="2.5"/>
+          <line x1="133" y1="202" x2="133" y2="222" stroke="#E30613" stroke-width="2.5"/>
+
+          <!-- White Sneakers with Blue Trim -->
+          <rect x="61" y="222" width="35" height="12" rx="6" fill="#FFFFFF" stroke="#005B9E" stroke-width="2"/>
+          <rect x="104" y="222" width="35" height="12" rx="6" fill="#FFFFFF" stroke="#005B9E" stroke-width="2"/>
+
+          ${extraMarkup}
+        </svg>
+      `;
+    }
+
+    function updateHudMascot(mood, badgeText, dialogueHtml) {
+      document.getElementById('hudMascotContainer').innerHTML = renderMascotSVG(mood);
+      document.getElementById('mascotMoodBadge').textContent = badgeText;
+      if (dialogueHtml) {
+        document.getElementById('mascotDialogueText').innerHTML = dialogueHtml;
+      }
+    }
+
+    /* ==========================================================================
+       3. GAME STATE & DATA
+       ========================================================================== */
+    const gameState = {
+      playerName: 'Creative Rookie',
+      currentStage: 0, // 0: intro, 1: stage1, 2: stage2, 3: stage3, 4: ending
+      unlockedCards: [],
+      // Stage 1
+      foundItems: new Set(),
+      // Stage 2
+      stage2Step: 1, // 1, 2, 3 -> 4 (done)
+      // Stage 3
+      stage3Step: 1, // 1..4
+      stage3Timer: 30,
+      stage3Interval: null,
+      stage3Route: null,
+      stage3Round: 0
+    };
+
+    const ART_CARDS_DATA = [
+      {
+        id: 1,
+        icon: '🦉',
+        badgeColor: 'from-[#E30613] to-amber-500',
+        title: 'Creative Night Owl Culture',
+        pillar: 'Pillar 1 • Student Culture',
+        shortDesc: 'Independence, personality and a drive to create.',
+        fullDesc: 'VLU Digital Art & Design students turn their study spaces into mini studios. Their eclectic style and organized chaos leave room for experiments and new ideas.'
+      },
+      {
+        id: 2,
+        icon: '🎨',
+        badgeColor: 'from-[#E30613] to-[#005B9E]',
+        title: 'Where Art Meets Digital Technology',
+        pillar: 'Pillar 2 • Design Identity',
+        shortDesc: 'Strong art foundations and digital thinking.',
+        fullDesc: 'At VLU, students combine traditional art foundations and Vietnamese cultural imagery, such as the Lạc bird, with digital graphics tools.'
+      },
+      {
+        id: 3,
+        icon: '🚀',
+        badgeColor: 'from-[#005B9E] to-sky-400',
+        title: 'Studio Practice & Careers',
+        pillar: 'Pillar 3 • Learning & Career Paths',
+        shortDesc: 'Animation & Games and Media Production.',
+        fullDesc: 'At VLU Main Campus, students take ideas from sketch to finished work: characters, environments and movement in Animation & Games, or short films, TV commercials and viral videos in Media Production.'
+      }
+    ];
+
+    const STAGE1_ITEMS_INFO = {
+      coffee: {
+        name: 'Milk Tea',
+        dialogue: '🧋 You found the <strong>Milk Tea</strong>! Take a quick break, then get back to the project.'
+      },
+      tote: {
+        name: 'VLU Backpack',
+        dialogue: '🎒 You found the <strong>VLU Backpack</strong>! Spot the red stripe and VAN LANG lettering? It holds sketchbooks and supplies for the studio.'
+      },
+      washi: {
+        name: 'Washi Tape & Neon Sticky Notes',
+        dialogue: '🗒️ That is <strong>organized chaos</strong>! The desk may look messy, but each sticky note keeps an idea within reach.'
+      },
+      wacom: {
+        name: 'Wacom Tablet & Stylus',
+        dialogue: '🖊️ Nice! A <strong>studio essential</strong> for bringing hand-drawn ideas into the digital workspace.'
+      }
+    };
+
+    const STAGE3_GAME = [
+      { step: 1, code: '01', title: 'Concept Art & Sketching', desc: 'Develop ideas, build a mood board and sketch characters and settings.', icon: '✏️' },
+      { step: 2, code: '02', title: '3D Modeling & Sculpting', desc: 'Build the 3D form, sculpt details, add materials and set up lighting.', icon: '🧊' },
+      { step: 3, code: '03', title: 'UI/UX & Interaction', desc: 'Design an intuitive interface and think through the player experience.', icon: '📱' },
+      { step: 4, code: '04', title: 'Animation & Final Render', desc: 'Animate the movement and render the finished project.', icon: '🎬' }
+    ];
+
+    const STAGE3_FILM = [
+      { step: 1, title: 'Idea & Script', desc: 'Define the story, message and audience.', icon: '✍️' },
+      { step: 2, title: 'Storyboard & Pre-production', desc: 'Sketch the shots, choose locations and plan the shoot.', icon: '🗂️' },
+      { step: 3, title: 'Filming & Sound Recording', desc: 'Shoot footage and record audio according to the production plan.', icon: '🎥' },
+      { step: 4, title: 'Editing & Post-production', desc: 'Edit the shots, mix the sound, grade the color and export the film.', icon: '🎬' }
+    ];
+    function getStage3Pipeline() {
+      return gameState.stage3Route === 'film' ? STAGE3_FILM : STAGE3_GAME;
+    }
+
+    /* ==========================================================================
+       4. INITIALIZATION & NAVIGATION
+       ========================================================================== */
+    window.onload = function () {
+      document.getElementById('introMascotContainer').innerHTML = renderMascotSVG('excited');
+      updateProgressStylus(8, 0);
+    };
+
+    function updateProgressStylus(percent, activeStageNum) {
+      document.getElementById('stylusProgressFill').style.width = `${percent}%`;
+      for (let i = 1; i <= 3; i++) {
+        const lbl = document.getElementById(`stageLabel${i}`);
+        if (i < activeStageNum) {
+          lbl.className = 'text-emerald-300 font-bold';
+        } else if (i === activeStageNum) {
+          lbl.className = 'text-amber-300 font-extrabold underline';
+        } else {
+          lbl.className = 'opacity-60';
+        }
+      }
+    }
+
+    function startGame() {
+      sfxClick();
+      const rawName = document.getElementById('playerNameInput').value.trim();
+      gameState.playerName = rawName || 'Creative Rookie';
+
+      document.getElementById('screenIntro').classList.add('hidden');
+      document.getElementById('screenGameplay').classList.remove('hidden');
+
+      loadStage1();
+    }
+
+    /* ==========================================================================
+       5. STAGE 1 LOGIC: HIDDEN OBJECTS
+       ========================================================================== */
+    function loadStage1() {
+      gameState.currentStage = 1;
+      gameState.foundItems.clear();
+      updateProgressStylus(22, 1);
+
+      document.getElementById('stage1Content').classList.remove('hidden');
+      document.getElementById('stage2Content').classList.add('hidden');
+      document.getElementById('stage3Content').classList.add('hidden');
+
+      document.getElementById('stagePillarTag').textContent = 'STAGE 1 • STUDENT CULTURE';
+      document.getElementById('stagePillarTag').className = 'px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#E30613] text-white';
+      document.getElementById('stageTitle').textContent = 'Study Corner & Creative Lounge (2:00 AM)';
+      document.getElementById('stageObjectiveCounter').textContent = 'Items found: 0 / 4';
+
+      updateHudMascot(
+        'excited',
+        'Ready ✨',
+        `"Hi, <strong>${escapeHtml(gameState.playerName)}</strong>! Tap around the studio to find <strong>four student essentials</strong>."`
+      );
+
+      // Reset items visual
+      ['coffee', 'tote', 'washi', 'wacom'].forEach(id => {
+        const el = document.getElementById(`item-${id}`);
+        if (el) {
+          el.style.opacity = '1';
+          el.style.pointerEvents = 'auto';
+        }
+        const pill = document.getElementById(`pill-${id}`);
+        if (pill) {
+          pill.classList.remove('bg-emerald-500/25', 'border-emerald-400');
+          pill.classList.add('glass-light', 'border-white/15');
+        }
+      });
+    }
+
+    function collectItem(itemId) {
+      if (gameState.foundItems.has(itemId)) return;
+      sfxCollect();
+      gameState.foundItems.add(itemId);
+
+      // Dim collected item on SVG
+      const svgEl = document.getElementById(`item-${itemId}`);
+      if (svgEl) {
+        svgEl.style.opacity = '0.28';
+        svgEl.style.pointerEvents = 'none';
+      }
+
+      // Highlight checklist pill
+      const pill = document.getElementById(`pill-${itemId}`);
+      if (pill) {
+        pill.classList.remove('glass-light', 'border-white/15');
+        pill.classList.add('bg-emerald-500/25', 'border-emerald-400');
+      }
+
+      const count = gameState.foundItems.size;
+      document.getElementById('stageObjectiveCounter').textContent = `Items found: ${count} / 4`;
+      updateProgressStylus(22 + count * 4, 1);
+
+      const info = STAGE1_ITEMS_INFO[itemId];
+      updateHudMascot('celebrate', `Found (${count}/4) 🎉`, info.dialogue);
+
+      if (count === 4) {
+        setTimeout(() => {
+          unlockArtCard(1, () => loadStage2());
+        }, 950);
+      }
+    }
+
+    /* ==========================================================================
+       6. STAGE 2 LOGIC: COLOR & SHAPE PUZZLE
+       ========================================================================== */
+    function loadStage2() {
+      gameState.currentStage = 2;
+      gameState.stage2Step = 1;
+      updateProgressStylus(52, 2);
+
+      document.getElementById('stage1Content').classList.add('hidden');
+      document.getElementById('stage2Content').classList.remove('hidden');
+      document.getElementById('stage3Content').classList.add('hidden');
+
+      document.getElementById('stagePillarTag').textContent = 'STAGE 2 • DESIGN IDENTITY';
+      document.getElementById('stagePillarTag').className = 'px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#005B9E] text-white';
+      document.getElementById('stageTitle').textContent = 'Hands-on Workshop & Art Studio';
+      document.getElementById('stageObjectiveCounter').textContent = 'Restored: 0 / 3 design elements';
+
+      // Reset Mascot puzzle parts
+      document.getElementById('p2-crest').setAttribute('fill', '#475569');
+      document.getElementById('p2-headring-blue').setAttribute('fill', '#475569');
+      document.getElementById('p2-headring-red').setAttribute('fill', '#64748b');
+      document.getElementById('p2-hoodie').setAttribute('fill', '#475569');
+      document.getElementById('p2-sleeve-l').setAttribute('fill', '#475569');
+      document.getElementById('p2-sleeve-r').setAttribute('fill', '#475569');
+
+      [1, 2, 3].forEach(i => {
+        document.getElementById(`p2StepDot${i}`).className = 'w-3 h-3 rounded-full bg-slate-600 border border-white/40';
+        const btn = document.getElementById(`btnPalette${i}`);
+        btn.disabled = false;
+        btn.classList.remove('opacity-45', 'border-emerald-400', 'bg-emerald-500/20');
+      });
+
+      document.getElementById('p2StatusLabel').textContent = 'Digital brush ready (0/3)';
+      document.getElementById('p2CurrentPrompt').innerHTML =
+        'Step 1/3: Choose the color of the <span class="text-rose-400 underline">Creative Flame & Lạc Bird Crest</span> on top of the head!';
+
+      updateHudMascot(
+        'thinking',
+        'Focus 🎨',
+        '"The render error wiped out my colors! Restore three design elements that bring together <strong>traditional art</strong> and <strong>digital technology</strong>."'
+      );
+    }
+
+    function selectStage2Option(optionId) {
+      if (optionId === gameState.stage2Step) {
+        sfxCollect();
+        const btn = document.getElementById(`btnPalette${optionId}`);
+        btn.disabled = true;
+        btn.classList.add('border-emerald-400', 'bg-emerald-500/20');
+        document.getElementById(`p2StepDot${optionId}`).className = 'w-3 h-3 rounded-full bg-emerald-400 shadow';
+
+        if (optionId === 1) {
+          document.getElementById('p2-crest').setAttribute('fill', '#E30613');
+          document.getElementById('p2StatusLabel').textContent = 'Red Lạc Bird Crest restored (1/3)';
+          document.getElementById('stageObjectiveCounter').textContent = 'Restored: 1 / 3 design elements';
+          document.getElementById('p2CurrentPrompt').innerHTML =
+            'Step 2/3: Choose the <span class="text-sky-300 underline">Blue, White & Red Digital Waves</span> around the head!';
+          updateHudMascot('excited', 'Exactly ✨', '"The red Lạc bird crest <strong>#E30613</strong> draws on Vietnamese heritage and represents creative energy."');
+        } else if (optionId === 2) {
+          document.getElementById('p2-headring-blue').setAttribute('fill', '#005B9E');
+          document.getElementById('p2-headring-red').setAttribute('fill', '#E30613');
+          document.getElementById('p2StatusLabel').textContent = 'Digital Waves restored (2/3)';
+          document.getElementById('stageObjectiveCounter').textContent = 'Restored: 2 / 3 design elements';
+          document.getElementById('p2CurrentPrompt').innerHTML =
+            'Step 3/3: Choose the <span class="text-amber-300 underline">Red Hoodie with the VLU Shield</span>!';
+          updateHudMascot('excited', 'Nice work 🌊', '"Blue <strong>#005B9E</strong> represents digital thinking, while the white wave balances the design."');
+        } else if (optionId === 3) {
+          document.getElementById('p2-hoodie').setAttribute('fill', '#E30613');
+          document.getElementById('p2-sleeve-l').setAttribute('fill', '#E30613');
+          document.getElementById('p2-sleeve-r').setAttribute('fill', '#E30613');
+          document.getElementById('p2StatusLabel').textContent = 'Art Toy complete (3/3)';
+          document.getElementById('stageObjectiveCounter').textContent = 'Restored: 3 / 3 design elements';
+          document.getElementById('p2CurrentPrompt').innerHTML =
+            '✅ <span class="text-emerald-300">You restored the VLU mascot!</span>';
+          updateHudMascot('celebrate', 'Perfect 🎉', '"Thanks! My colors are back. Head to the <strong>iMac Lab</strong> to save the render."');
+        }
+
+        updateProgressStylus(52 + optionId * 6, 2);
+        gameState.stage2Step++;
+
+        if (gameState.stage2Step > 3) {
+          setTimeout(() => {
+            unlockArtCard(2, () => loadStage3());
+          }, 1000);
+        }
+      } else {
+        sfxError();
+        const container = document.getElementById('stage2Content');
+        container.classList.remove('animate-shake');
+        void container.offsetWidth;
+        container.classList.add('animate-shake');
+        updateHudMascot(
+          'thinking',
+          'Try again 🤔',
+          '"Not quite. Check the clue in the blue box, then try a different option."'
+        );
+      }
+    }
+
+    /* ==========================================================================
+       7. STAGE 3 LOGIC: IMAC LAB PIPELINE CHALLENGE (30s TIMER)
+       ========================================================================== */
+    function selectStudioTopic(topic, focus = false) {
+      for (const key of ['character', 'animation']) {
+        const active = topic === key;
+        const tab = document.getElementById('topic-' + key);
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+        tab.className = 'rounded-xl px-3 py-2.5 text-left text-sm font-bold ' + (active ? 'bg-sky-800 text-white' : 'bg-white/10 text-slate-200');
+        document.getElementById('panel-' + key).classList.toggle('hidden', !active);
+        if (active && focus) tab.focus();
+      }
+    }
+
+    function switchStudioTab(event) {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      const next = event.key === 'Home' ? 'character' : event.key === 'End' ? 'animation'
+        : event.currentTarget.id === 'topic-character' ? 'animation' : 'character';
+      selectStudioTopic(next, true);
+    }
+
+    function loadStage3(route = null) {
+      const round = ++gameState.stage3Round;
+      gameState.stage3Route = route;
+      document.getElementById('gameStudioTabs').classList.toggle('hidden', route === 'film');
+      gameState.currentStage = 3;
+      gameState.stage3Step = 1;
+      gameState.stage3Timer = 30;
+      clearInterval(gameState.stage3Interval);
+
+      updateProgressStylus(76, 3);
+
+      document.getElementById('stage1Content').classList.add('hidden');
+      document.getElementById('stage2Content').classList.add('hidden');
+      document.getElementById('stage3Content').classList.remove('hidden');
+
+      document.getElementById('stagePillarTag').textContent = 'STAGE 3 • STUDIO PRACTICE & CAREERS';
+      document.getElementById('stagePillarTag').className = 'px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-sky-600 text-white';
+      document.getElementById('stageTitle').textContent = 'Production Challenge at the VLU Studio';
+      document.getElementById('stageObjectiveCounter').textContent = route ? 'Steps complete: 0 / 4' : 'Pick one of two tracks';
+
+      document.getElementById('renderProgressBar').style.width = '0%';
+      document.getElementById('renderPercentText').textContent = '0%';
+      document.getElementById('stage3TimerText').textContent = route ? '30s' : '—';
+      document.getElementById('phoneTimer').hidden = !route;
+      document.getElementById('phoneTimer').textContent = route ? '⏱ 30s' : '';
+      document.getElementById('stage3TimerText').className = 'font-display font-black text-2xl text-amber-300 tabular-nums';
+
+      // Reset 4 slots
+      for (let i = 1; i <= 4; i++) {
+        const slot = document.getElementById(`slot-${i}`);
+        slot.className = 'rounded-2xl border-2 border-dashed border-white/25 bg-white/5 p-3 text-center min-h-[76px] flex flex-col justify-center';
+        slot.innerHTML = `<span class="text-[11px] font-bold text-slate-400">STEP ${i}</span><span class="text-xs text-slate-300 mt-0.5">Choose a step</span>`;
+      }
+
+      for (const key of ['game', 'film']) {
+        const btn = document.getElementById('route-' + key);
+        btn.disabled = false;
+        btn.setAttribute('aria-pressed', String(key === route));
+        btn.classList.toggle('ring-2', key === route);
+        btn.classList.toggle('ring-sky-300', key === route);
+      }
+      const container = document.getElementById('pipelineChoicesContainer');
+      if (!route) {
+        container.innerHTML = '';
+        updateHudMascot('excited', 'Choose your track 🎬', 'Would you like to try <strong>Animation & Games</strong> or <strong>Media Production</strong>? The timer starts when you choose.');
+        return;
+      }
+      const shuffled = [...getStage3Pipeline()].sort(() => Math.random() - 0.5);
+      container.innerHTML = shuffled.map(item => `
+        <button
+          id="pipeBtn-${item.step}"
+          onclick="selectPipelineStep(${item.step})"
+          class="glass-light hover:bg-white/15 p-4 rounded-2xl border border-white/20 text-left flex items-start gap-3 transition transform hover:scale-[1.02] cursor-pointer"
+        >
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#005B9E] to-[#E30613] flex items-center justify-center text-xl shrink-0 border border-white/25">
+            ${item.icon}
+          </div>
+          <div>
+            <div class="font-display font-extrabold text-sm sm:text-base text-white">${item.title}</div>
+            <div class="text-xs text-slate-300 mt-0.5">${item.desc}</div>
+          </div>
+        </button>
+      `).join('');
+      if (window.matchMedia?.('(max-width: 639px)').matches) {
+        container.scrollIntoView({block:'start'});
+      }
+
+      updateHudMascot(
+        'panic',
+        'Race the Clock! 💦',
+        '"You have <strong>30 seconds</strong> to put your track’s <strong>four production steps</strong> in order!"'
+      );
+
+      // Start 30s countdown
+      gameState.stage3Interval = setInterval(() => {
+        gameState.stage3Timer--;
+        const timerEl = document.getElementById('stage3TimerText');
+        timerEl.textContent = `${gameState.stage3Timer}s`;
+        document.getElementById('phoneTimer').textContent = `⏱ ${gameState.stage3Timer}s`;
+
+        if (gameState.stage3Timer <= 10) {
+          timerEl.className = 'font-display font-black text-2xl text-[#ff4d5a] animate-pulse tabular-nums';
+        }
+
+        if (gameState.stage3Timer <= 0) {
+          clearInterval(gameState.stage3Interval);
+          sfxError();
+          updateHudMascot(
+            'panic',
+            'Time’s Up! ⏰',
+            '"The timer has reset to 30 seconds. Take another shot at the sequence!"'
+          );
+          setTimeout(() => { if (gameState.stage3Round === round && gameState.stage3Step <= 4) loadStage3(route); }, 1500);
+        }
+      }, 1000);
+    }
+
+    function selectPipelineStep(selectedStep) {
+      if (!gameState.stage3Route || gameState.stage3Step > 4 || gameState.stage3Timer <= 0) return;
+      if (selectedStep === gameState.stage3Step) {
+        sfxCollect();
+        const item = getStage3Pipeline().find(p => p.step === selectedStep);
+
+        // Disable button
+        const btn = document.getElementById(`pipeBtn-${selectedStep}`);
+        if (btn) {
+          btn.disabled = true;
+          btn.classList.add('opacity-40', 'border-emerald-400');
+        }
+
+        // Fill slot
+        const slot = document.getElementById(`slot-${selectedStep}`);
+        slot.className = 'rounded-2xl border-2 border-emerald-400 bg-emerald-500/20 p-3 text-center min-h-[76px] flex flex-col justify-center shadow-lg';
+        slot.innerHTML = `
+          <span class="text-[10px] font-extrabold text-emerald-300 uppercase">✓ Step ${selectedStep}</span>
+          <span class="font-display font-extrabold text-xs sm:text-sm text-white mt-0.5">${item.icon} ${item.title}</span>
+        `;
+
+        const percent = selectedStep * 25;
+        document.getElementById('renderProgressBar').style.width = `${percent}%`;
+        document.getElementById('renderPercentText').textContent = `${percent}%`;
+        document.getElementById('stageObjectiveCounter').textContent = `Steps complete: ${selectedStep} / 4`;
+        updateProgressStylus(76 + selectedStep * 6, 3);
+
+        if (selectedStep < 4) {
+          updateHudMascot(
+            'excited',
+            `Render ${percent}% ⚡`,
+            `"Correct! <strong>${item.title}</strong> is done. Pick step <strong>${selectedStep + 1}</strong> next!"`
+          );
+        }
+
+        gameState.stage3Step++;
+
+        if (gameState.stage3Step > 4) {
+          document.getElementById('phoneTimer').hidden = true;
+          clearInterval(gameState.stage3Interval);
+          document.getElementById('route-game').disabled = true;
+          document.getElementById('route-film').disabled = true;
+          updateHudMascot(
+            'celebrate',
+            '100% Complete 🎉',
+            'You put the steps in order and completed the production challenge!'
+          );
+          setTimeout(() => {
+            unlockArtCard(3, () => showEndingScreen());
+          }, 1000);
+        }
+      } else {
+        sfxError();
+        const container = document.getElementById('stage3Content');
+        container.classList.remove('animate-shake');
+        void container.offsetWidth;
+        container.classList.add('animate-shake');
+
+        const expectedItem = getStage3Pipeline()[gameState.stage3Step - 1];
+        updateHudMascot(
+          'panic',
+          'Not in that order! 💦',
+          `"Choose <em>${expectedItem.title}</em> first!"`
+        );
+      }
+    }
+
+    /* ==========================================================================
+       8. ART CARD UNLOCK POPUP & ENDING SCREEN
+       ========================================================================== */
+    let nextStageCallback = null;
+
+    function unlockArtCard(cardId, callback) {
+      sfxStageComplete();
+      if (!gameState.unlockedCards.includes(cardId)) {
+        gameState.unlockedCards.push(cardId);
+      }
+      document.getElementById('cardCountBadge').textContent = `${gameState.unlockedCards.length}/3`;
+
+      const card = ART_CARDS_DATA.find(c => c.id === cardId);
+      document.getElementById('modalCardBadge').textContent = card.icon;
+      document.getElementById('modalCardBadge').className = `w-16 h-16 mx-auto rounded-2xl bg-gradient-to-tr ${card.badgeColor} flex items-center justify-center text-3xl shadow-xl border border-white/30`;
+      document.getElementById('modalCardTitle').textContent = `Art Card #${card.id}: ${card.title}`;
+      document.getElementById('modalCardSubtitle').textContent = card.pillar;
+      document.getElementById('modalCardDesc').textContent = card.fullDesc;
+
+      document.getElementById('modalNextBtn').textContent =
+        cardId < 3 ? `Go to Stage ${cardId + 1} →` : 'Get Your VLU Student Explorer Card 🏆';
+
+      nextStageCallback = callback;
+      document.getElementById('unlockModal').classList.remove('hidden');
+    }
+
+    function proceedAfterUnlock() {
+      sfxClick();
+      document.getElementById('unlockModal').classList.add('hidden');
+      if (typeof nextStageCallback === 'function') {
+        nextStageCallback();
+      }
+    }
+
+    function showEndingScreen() {
+      gameState.currentStage = 4;
+      updateProgressStylus(100, 4);
+
+      document.getElementById('screenGameplay').classList.add('hidden');
+      document.getElementById('screenEnding').classList.remove('hidden');
+
+      document.getElementById('endingPlayerNameTitle').textContent = gameState.playerName;
+      document.getElementById('cardStudentName').textContent = gameState.playerName;
+      const randomNum = Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('cardStudentCode').textContent = `Explorer ID: VLU-DAD-${randomNum}`;
+      document.getElementById('endingMascotContainer').innerHTML = renderMascotSVG('celebrate');
+
+      // Render 3 Flippable Hologram Cards
+      const grid = document.getElementById('endingCardsGrid');
+      grid.innerHTML = ART_CARDS_DATA.map(card => `
+        <div onclick="flipCard(this)" class="perspective-1000 h-64 cursor-pointer group">
+          <div class="card-inner relative w-full h-full">
+            <!-- Front Face -->
+            <div class="card-face absolute inset-0 rounded-2xl holo-border p-4 flex flex-col justify-between items-center text-center overflow-hidden bg-slate-900/90">
+              <div class="absolute inset-0 holo-shimmer opacity-30 pointer-events-none"></div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/15 text-sky-200 z-10">
+                ART CARD #0${card.id}
+              </span>
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr ${card.badgeColor} flex items-center justify-center text-3xl shadow-lg border border-white/30 z-10 group-hover:scale-110 transition">
+                ${card.icon}
+              </div>
+              <div class="z-10">
+                <h4 class="font-display font-black text-sm text-white leading-snug">${card.title}</h4>
+                <p class="text-[11px] text-slate-300 mt-1">${card.shortDesc}</p>
+              </div>
+              <span class="text-[10px] text-amber-300 font-bold z-10">↻ Tap to flip</span>
+            </div>
+
+            <!-- Back Face -->
+            <div class="card-face card-back absolute inset-0 rounded-2xl border border-sky-400/50 bg-gradient-to-b from-[#005B9E]/90 to-slate-900 p-4 flex flex-col justify-between text-left">
+              <div>
+                <div class="text-[10px] font-extrabold uppercase text-amber-300">${card.pillar}</div>
+                <h4 class="font-display font-extrabold text-sm text-white mt-0.5">${card.title}</h4>
+                <p class="text-[11px] text-slate-100 mt-2 leading-relaxed">${card.fullDesc}</p>
+              </div>
+              <div class="text-[10px] text-sky-200 font-bold text-right">↻ Flip back</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function flipCard(wrapperEl) {
+      sfxClick();
+      const inner = wrapperEl.querySelector('.card-inner');
+      inner.classList.toggle('card-flipped');
+    }
+
+    /* ==========================================================================
+       9. MODALS: VIEW COLLECTED CARDS & MAJOR INFO
+       ========================================================================== */
+    function openCardsModal() {
+      sfxClick();
+      document.getElementById('infoModalTitle').textContent = `Hologram Card Collection (${gameState.unlockedCards.length}/3)`;
+      const body = document.getElementById('infoModalBody');
+
+      if (gameState.unlockedCards.length === 0) {
+        body.innerHTML = `
+          <div class="p-6 text-center rounded-2xl bg-white/5 border border-white/10">
+            <p class="text-slate-300">No Art Cards yet. Complete all three stages to collect the set!</p>
+          </div>
+        `;
+      } else {
+        body.innerHTML = ART_CARDS_DATA.map(card => {
+          const unlocked = gameState.unlockedCards.includes(card.id);
+          return `
+            <div class="p-4 rounded-2xl border ${unlocked ? 'holo-border bg-white/10' : 'border-white/10 bg-white/5 opacity-50'} flex items-start gap-3.5">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-tr ${card.badgeColor} flex items-center justify-center text-2xl shrink-0">
+                ${unlocked ? card.icon : '🔒'}
+              </div>
+              <div>
+                <div class="text-[11px] font-bold text-sky-300">${card.pillar}</div>
+                <div class="font-display font-extrabold text-base text-white">${unlocked ? card.title : 'Locked Card'}</div>
+                <p class="text-xs text-slate-200 mt-1">${unlocked ? card.fullDesc : 'Finish its stage to unlock this card.'}</p>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('infoModal').classList.remove('hidden');
+    }
+
+    function openMajorInfoModal() {
+      sfxClick();
+      document.getElementById('infoModalTitle').textContent = '🎓 Digital Art & Design at Van Lang University';
+      document.getElementById('infoModalBody').innerHTML = `
+        <div class="rounded-2xl bg-gradient-to-r from-[#E30613]/25 to-[#005B9E]/30 border border-white/20 p-4">
+          <p class="font-semibold text-white">
+            "Explore Digital Art & Design at the Faculty of Arts & Design, Van Lang University."
+          </p>
+        </div>
+        <div class="space-y-2.5 text-xs sm:text-sm">
+          <p><strong class="text-amber-300">1. Studio Culture & Learning:</strong> At VLU Main Campus, students learn through practical assignments and projects, from early sketches to final presentations.</p>
+          <p><strong class="text-rose-400">2. What You Learn:</strong> Students combine composition, color, anatomy and materials with digital graphics and Vietnamese cultural references.</p>
+          <p><strong class="text-sky-300">3. Tracks & Careers:</strong></p>
+          <ul class="list-disc pl-5 space-y-1 text-slate-200">
+            <li><strong>Animation & Games:</strong> Design characters, environments and props; create 3D models and animations; develop games.</li>
+            <li><strong>Media Production:</strong> Develop ideas, write scripts, shoot and edit short films, TV commercials, viral videos and other digital media.</li>
+            <li><strong>Careers:</strong> Game design, animation, 3D modeling, interaction design, motion graphics, digital illustration, and film production or post-production.</li>
+          </ul>
+        </div>
+      `;
+      document.getElementById('infoModal').classList.remove('hidden');
+    }
+
+    function closeInfoModal() {
+      sfxClick();
+      document.getElementById('infoModal').classList.add('hidden');
+    }
+
+    function restartGame() {
+      document.getElementById('phoneTimer').hidden = true;
+      sfxClick();
+      clearInterval(gameState.stage3Interval);
+      gameState.unlockedCards = [];
+      gameState.foundItems.clear();
+      document.getElementById('cardCountBadge').textContent = '0/3';
+      document.getElementById('screenEnding').classList.add('hidden');
+      document.getElementById('screenGameplay').classList.add('hidden');
+      document.getElementById('screenIntro').classList.remove('hidden');
+      updateProgressStylus(8, 0);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+  </script>
+</body>
+</html>
